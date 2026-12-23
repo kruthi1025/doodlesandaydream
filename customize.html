@@ -1,0 +1,1179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Kit | Doodle & Daydream</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=DM+Sans:wght@400;500;600;700&family=Purple+Purse&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --butter: #fff0bd;
+  --lavender: #aaa2cf;
+  --blue: #b9cce0;
+  --pink: #eacbd4;
+  --ink: #514b55;
+  --muted: #948b91;
+  --green: #829b7c;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--butter);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  border-bottom: 1px solid #e7d9b2;
+  background: var(--butter);
+  position: relative;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--lavender);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.brand-name {
+  font-family: 'Bitcount Single', sans-serif;
+  font-size: 21px;
+  color: var(--lavender);
+}
+
+.brand-tagline {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--lavender);
+}
+
+.nav-basket {
+  background: #e9dfef;
+  padding: 10px 17px;
+  border-radius: 30px;
+  color: #766a9e !important;
+}
+
+/* MAIN LAYOUT */
+
+main {
+  height: calc(100vh - 76px);
+  display: grid;
+  grid-template-columns: 52% 48%;
+  padding: 22px 3%;
+  gap: 20px;
+  overflow: hidden;
+}
+
+/* LEFT PANEL */
+
+.left-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.hero-title {
+  font-family: 'Bitcount Single', sans-serif;
+  font-size: clamp(35px, 4vw, 61px);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--lavender);
+  margin-bottom: 5px;
+  flex-shrink: 0;
+}
+
+.handwritten {
+  font-family: 'Purple Purse', cursive;
+  color: #947cae;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+/* BASKET AND RECEIPT */
+
+.basket-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(215px, .85fr);
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.basket-stage {
+  position: relative;
+  width: 100%;
+  height: min(55vh, 490px);
+  min-height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.basket-base {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.basket-products {
+  position: absolute;
+  z-index: 2;
+  inset: 13% 10% 12%;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.basket-product {
+  position: absolute;
+  object-fit: contain;
+  transform-origin: center;
+  filter: drop-shadow(2px 4px 4px #00000035);
+  animation: dropIn .45s cubic-bezier(.2,.8,.3,1);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.basket-product:active {
+  cursor: grabbing;
+}
+
+@keyframes dropIn {
+  0% {
+    opacity: 0;
+    margin-top: -35px;
+    scale: .75;
+  }
+  65% {
+    opacity: 1;
+    margin-top: 4px;
+    scale: 1.04;
+  }
+  100% {
+    opacity: 1;
+    margin-top: 0;
+    scale: 1;
+  }
+}
+
+/* RECEIPT */
+
+.receipt {
+  width: 100%;
+  max-width: 340px;
+  background: #fffdf7;
+  padding: 20px 17px;
+  color: #625963;
+  box-shadow: 0 4px 15px #927c5630;
+  position: relative;
+  align-self: center;
+}
+
+.receipt::before,
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  background: radial-gradient(circle at 5px 0, transparent 5px, #fffdf7 5.5px);
+  background-size: 12px 10px;
+}
+
+.receipt::before {
+  top: -5px;
+}
+
+.receipt::after {
+  bottom: -5px;
+  transform: rotate(180deg);
+}
+
+.receipt-header {
+  text-align: center;
+  padding-bottom: 13px;
+  border-bottom: 1px dashed #d7cbd0;
+}
+
+.receipt-logo {
+  font-family: 'Bitcount Single', sans-serif;
+  color: var(--lavender);
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.receipt-header p {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.receipt-subheading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin: 13px 0 10px;
+  color: #9a8992;
+}
+
+.receipt-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.receipt-row button {
+  border: none;
+  background: none;
+  color: #b38c9b;
+  font: inherit;
+  font-size: 9px;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 3px;
+}
+
+.receipt-empty {
+  text-align: center;
+  padding: 15px 0;
+  font-size: 12px;
+  color: #b0a5aa;
+  font-style: italic;
+}
+
+.receipt-divider {
+  border: none;
+  border-top: 1px dashed #d7cbd0;
+  margin: 13px 0;
+}
+
+.receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.grand-total {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.receipt-footer {
+  text-align: center;
+  font-family: 'Purple Purse', cursive;
+  font-size: 17px;
+  color: #947cae;
+  margin-top: 15px;
+}
+
+.checkout-trigger {
+  display: block;
+  width: fit-content;
+  margin: 15px auto 0;
+  padding: 11px 23px;
+  border: none;
+  border-radius: 30px;
+  background: var(--lavender);
+  color: white;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.checkout-trigger:hover {
+  background: #9186bb;
+  transform: translateY(-2px);
+}
+
+/* DOWNLOAD ICONS */
+
+.download-icon-button {
+  position: absolute;
+  z-index: 10;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ded4e8;
+  border-radius: 50%;
+  background: #fffdf7;
+  color: #8d7eaa;
+  cursor: pointer;
+  box-shadow: 0 2px 7px #514b5518;
+  transition: .2s;
+}
+
+.download-icon-button:hover {
+  background: #eee9f5;
+  transform: translateY(-2px);
+}
+
+.download-icon-button svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.basket-download {
+  top: 8px;
+  right: 8px;
+}
+
+.receipt-header {
+  position: relative;
+}
+
+.receipt-download {
+  top: 0;
+  right: 0;
+}
+
+.download-icon-button:disabled {
+  opacity: .5;
+  cursor: wait;
+  transform: none;
+}
+
+/* RIGHT PANEL */
+
+.right-panel {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 8px 35px;
+  scrollbar-width: thin;
+  scrollbar-color: #c5b8d9 transparent;
+}
+
+.right-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.right-panel::-webkit-scrollbar-thumb {
+  background: #c5b8d9;
+  border-radius: 10px;
+}
+
+.right-title {
+  font-family: 'Bitcount Single', sans-serif;
+  color: var(--lavender);
+  font-size: 27px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.right-subtitle {
+  text-align: center;
+  font-family: 'Purple Purse', cursive;
+  font-size: 22px;
+  color: #947cae;
+  margin-bottom: 18px;
+}
+
+/* FAVOURITE PRODUCT GRID */
+
+#catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 23px;
+  padding: 0 2px 25px;
+}
+
+.category-section {
+  min-width: 0;
+  text-align: center;
+}
+
+.category-title {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.product-image {
+  width: 135px;
+  height: 105px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform .25s;
+}
+
+.product-image:hover {
+  transform: scale(1.08);
+}
+
+.product-name {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.product-price {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.product-action {
+  border: none;
+  background: none;
+  color: #9c86b9;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.product-action:hover {
+  text-decoration: underline;
+}
+
+.product-action.added {
+  color: var(--green);
+}
+
+.empty-favourites {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: #fffdf7;
+  border-radius: 12px;
+  padding: 35px 20px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.empty-favourites a {
+  display: inline-block;
+  color: #947cae;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+/* TABLET / MOBILE */
+
+@media(max-width: 950px) {
+  body {
+    overflow: auto;
+  }
+
+  .navbar {
+    height: auto;
+    min-height: 68px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  main {
+    height: auto;
+    min-height: calc(100vh - 68px);
+    grid-template-columns: 1fr;
+    padding: 20px;
+    overflow: visible;
+  }
+
+  .basket-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .basket-stage {
+    height: 300px;
+  }
+
+  .receipt {
+    max-width: 420px;
+    margin: 10px auto 25px;
+  }
+
+  .right-panel {
+    height: auto;
+    overflow: visible;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+}
+
+@media(max-width: 480px) {
+  #catalog {
+    column-gap: 4px;
+    row-gap: 20px;
+  }
+
+  .product-image {
+    width: 115px;
+    height: 95px;
+  }
+
+  .category-title {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand">
+    <div class="brand-logo">✿</div>
+    <div>
+      <div class="brand-name">doodle & daydream</div>
+      <div class="brand-tagline">LITTLE THINGS, BIG JOY</div>
+    </div>
+  </a>
+
+  <nav class="nav-links">
+    <a href="index.html">Our story</a>
+    <a href="explore.html">Explore products</a>
+    <a href="customize.html" class="active">Build your kit</a>
+    <a href="checkout.html" class="nav-basket">My basket ♡</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="left-panel" id="basket">
+
+  <h1 class="hero-title">
+    Build your own<br>
+    stationery kit
+  </h1>
+
+  <p class="handwritten">
+    A little bit of everything you love ✿
+  </p>
+
+  <div class="basket-layout">
+
+    <div class="basket-stage" id="basketStage">
+      <div class="basket-products" id="basketProducts"></div>
+
+      <img
+        class="basket-base"
+        src="images/basket 1.png"
+        alt="Shopping basket">
+
+      <button class="download-icon-button basket-download"
+        type="button" aria-label="Download basket as image"
+        title="Download basket as image"
+        onclick="downloadAsImage('basketStage', 'Doodle-Daydream-Basket.png')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4"/>
+          <path d="M5 17v3h14v-3"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="receipt" id="receiptCapture">
+
+      <div class="receipt-header">
+        <div class="receipt-logo">doodle & daydream</div>
+        <p>YOUR LITTLE STATIONERY SHOP</p>
+
+        <button class="download-icon-button receipt-download"
+          type="button" aria-label="Download receipt as image"
+          title="Download receipt as image"
+          onclick="downloadAsImage('receiptCapture', 'Doodle-Daydream-Receipt.png')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4"/>
+            <path d="M5 17v3h14v-3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="receipt-subheading">
+        <span>YOUR SELECTION</span>
+        <span>PRICE</span>
+      </div>
+
+      <div class="receipt-items" id="basketItems">
+        <div class="receipt-empty">
+          Your little basket is empty ♡
+        </div>
+      </div>
+
+      <hr class="receipt-divider">
+
+      <div class="receipt-total-row">
+        <span>Items</span>
+        <span id="itemCount">0</span>
+      </div>
+
+      <div class="receipt-total-row">
+        <span>Subtotal</span>
+        <span id="subtotal">₹0</span>
+      </div>
+
+      <div class="receipt-total-row grand-total">
+        <span>TOTAL</span>
+        <span id="total">₹0</span>
+      </div>
+
+      <div class="receipt-footer">
+        made with a little bit of daydreaming ♡
+      </div>
+
+      <a href="checkout.html" class="checkout-trigger">
+        ♡ Let's checkout!
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="right-panel">
+
+  <h2 class="right-title">Pick your favourites</h2>
+
+  <p class="right-subtitle">
+    only the things you love!
+  </p>
+
+  <div id="catalog"></div>
+
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+/* PRODUCT DATABASE */
+
+const categories = [
+  {
+    name: "Pouches",
+    products: [
+      {name:"Cloud Blue Pouch", image:"pouch 2.png", price:199, size:235},
+      {name:"Cute Sticker Pouch", image:"pouch 1.png", price:199, size:235},
+      {name:"Butterfly Blue Pouch", image:"pouch 3.png", price:199, size:235}
+    ]
+  },
+  {
+    name: "Pencils",
+    products: [
+      {name:"Pencil Set 01", image:"Pencil 1.png", price:25, size:195},
+      {name:"Pastel Pencil Set", image:"Pencil 2.png", price:25, size:195},
+      {name:"Pink Pencil Set", image:"Pencil 3.png", price:30, size:195}
+    ]
+  },
+  {
+    name: "Scissors",
+    products: [
+      {name:"Mint Scissors", image:"sc 1.png", price:45, size:185},
+      {name:"Lavender Scissors", image:"sc 2.png", price:45, size:185}
+    ]
+  },
+  {
+    name: "Highlighters",
+    products: [
+      {name:"Pastel Highlighters", image:"highlighter 3.png", price:60, size:205},
+      {name:"Colour Highlighters", image:"highlighter1.png", price:60, size:205},
+      {name:"Mini Highlighters", image:"highlighter 2.png", price:50, size:195}
+    ]
+  },
+  {
+    name: "Staplers",
+    products: [
+      {name:"Pink Mini Stapler", image:"stapler .1.png", price:65, size:180},
+      {name:"Blue Mini Stapler", image:"stapler 2.png", price:65, size:180}
+    ]
+  },
+  {
+    name: "Pens",
+    products: [
+      {name:"Colour Marker Set", image:"pens 2.png", price:90, size:200},
+      {name:"Pastel Pen Set", image:"pens 1.png", price:75, size:190}
+    ]
+  },
+  {
+    name: "Notebooks",
+    products: [
+      {name:"Pink Striped Notebook", image:"book 1.png", price:120, size:210},
+      {name:"Blue Striped Notebook", image:"book 2.png", price:120, size:210},
+      {name:"Minimal Notebook", image:"book 3.png", price:120, size:210}
+    ]
+  }
+];
+
+/* LOCAL STORAGE */
+
+const FAVOURITES_KEY = "doodleDaydreamFavourites";
+const CART_KEY = "doodleDaydreamCart";
+
+function getFavourites() {
+  return JSON.parse(localStorage.getItem(FAVOURITES_KEY) || "[]");
+}
+
+function getCart() {
+  return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+}
+
+function saveCart() {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+/* PRODUCT HELPERS */
+
+function imagePath(filename) {
+  return "images/" + encodeURIComponent(filename);
+}
+
+function productId(categoryIndex, productIndex) {
+  return categoryIndex + "-" + productIndex;
+}
+
+function getProductFromId(id) {
+  const [categoryIndex, productIndex] = id.split("-").map(Number);
+  const category = categories[categoryIndex];
+
+  if (!category || !category.products[productIndex]) {
+    return null;
+  }
+
+  return {
+    ...category.products[productIndex],
+    id,
+    category: category.name
+  };
+}
+
+/* CART */
+
+let cart = getCart();
+
+function getRandomBasketPosition() {
+  return {
+    x: 20 + Math.random() * 60,
+    y: 25 + Math.random() * 55,
+    rotation: -38 + Math.random() * 76
+  };
+}
+
+/* RENDER FAVOURITES */
+
+function renderCatalog() {
+  const catalog = document.getElementById("catalog");
+  const favourites = getFavourites();
+
+  const favouriteProducts = favourites
+    .map(id => getProductFromId(id))
+    .filter(Boolean);
+
+  if (favouriteProducts.length === 0) {
+    catalog.innerHTML = `
+      <div class="empty-favourites">
+        Your favourites are waiting to be discovered ♡
+        <br>
+        Head over to Explore Products and save the stationery you love.
+        <br>
+        <a href="explore.html">Explore products →</a>
+      </div>
+    `;
+    return;
+  }
+
+  const groupedProducts = {};
+
+  favouriteProducts.forEach(product => {
+    if (!groupedProducts[product.category]) {
+      groupedProducts[product.category] = [];
+    }
+
+    groupedProducts[product.category].push(product);
+  });
+
+  catalog.innerHTML = Object.entries(groupedProducts).map(([category, products]) => `
+    <section class="category-section">
+      <h3 class="category-title">${category}</h3>
+
+      ${products.map(product => {
+        const added = cart.some(item => item.id === product.id);
+
+        return `
+          <div class="product-card">
+            <img
+              class="product-image"
+              src="${imagePath(product.image)}"
+              alt="${product.name}">
+
+            <h3 class="product-name">${product.name}</h3>
+
+            <p class="product-price">₹${product.price}</p>
+
+            <button
+              class="product-action ${added ? "added" : ""}"
+              onclick="toggleProduct('${product.id}')">
+              ${added ? "✓ Added · Remove" : "+ Add"}
+            </button>
+          </div>
+        `;
+      }).join("")}
+    </section>
+  `).join("");
+}
+
+/* ADD OR REMOVE FROM BASKET */
+
+function toggleProduct(id) {
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    cart = cart.filter(item => item.id !== id);
+  } else {
+    const product = getProductFromId(id);
+
+    if (!product) return;
+
+    cart.push({
+      ...product,
+      basketPosition: getRandomBasketPosition()
+    });
+  }
+
+  saveCart();
+  updateBasket();
+  renderCatalog();
+}
+
+/* RENDER PRODUCTS INSIDE BASKET */
+
+function renderBasketProducts() {
+  const basketProducts = document.getElementById("basketProducts");
+
+  const fullness = Math.max(
+    0.78,
+    1 - Math.max(0, cart.length - 4) * 0.025
+  );
+
+  basketProducts.innerHTML = cart.map((item, index) => {
+    const pos = item.basketPosition || getRandomBasketPosition();
+    item.basketPosition = pos;
+
+    const width = item.size * fullness;
+    const height = item.size * 0.82 * fullness;
+
+    return `
+      <img
+        class="basket-product"
+        data-cart-index="${index}"
+        draggable="false"
+        src="${imagePath(item.image)}"
+        alt="${item.name}"
+        title="${item.name}"
+        style="
+          left: ${pos.x}%;
+          top: ${pos.y}%;
+          width: ${width}px;
+          height: ${height}px;
+          transform: translate(-50%, -50%) rotate(${pos.rotation}deg);
+          z-index: ${index + 1};
+        ">
+    `;
+  }).join("");
+
+  // Only the stationery images inside the basket are draggable.
+  basketProducts.querySelectorAll(".basket-product").forEach(productImage => {
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+
+    productImage.addEventListener("pointerdown", event => {
+      if (event.button !== 0) return;
+
+      const index = Number(productImage.dataset.cartIndex);
+      const item = cart[index];
+      if (!item) return;
+
+      const bounds = basketProducts.getBoundingClientRect();
+
+      dragging = true;
+      startX = event.clientX;
+      startY = event.clientY;
+      startLeft = item.basketPosition.x;
+      startTop = item.basketPosition.y;
+
+      productImage.setPointerCapture(event.pointerId);
+      productImage.style.zIndex = 1000;
+      event.preventDefault();
+    });
+
+    productImage.addEventListener("pointermove", event => {
+      if (!dragging) return;
+
+      const index = Number(productImage.dataset.cartIndex);
+      const item = cart[index];
+      if (!item) return;
+
+      const bounds = basketProducts.getBoundingClientRect();
+      const deltaX = ((event.clientX - startX) / bounds.width) * 100;
+      const deltaY = ((event.clientY - startY) / bounds.height) * 100;
+
+      // Keep the product within the basket area.
+      const halfWidth = (productImage.offsetWidth / bounds.width) * 50;
+      const halfHeight = (productImage.offsetHeight / bounds.height) * 50;
+
+      item.basketPosition.x = Math.max(
+        halfWidth,
+        Math.min(100 - halfWidth, startLeft + deltaX)
+      );
+
+      item.basketPosition.y = Math.max(
+        halfHeight,
+        Math.min(100 - halfHeight, startTop + deltaY)
+      );
+
+      productImage.style.left = item.basketPosition.x + "%";
+      productImage.style.top = item.basketPosition.y + "%";
+    });
+
+    function stopDragging(event) {
+      if (!dragging) return;
+
+      dragging = false;
+      const index = Number(productImage.dataset.cartIndex);
+      if (cart[index]) saveCart();
+
+      productImage.style.zIndex = Number(productImage.dataset.cartIndex) + 1;
+
+      if (productImage.hasPointerCapture(event.pointerId)) {
+        productImage.releasePointerCapture(event.pointerId);
+      }
+    }
+
+    productImage.addEventListener("pointerup", stopDragging);
+    productImage.addEventListener("pointercancel", stopDragging);
+  });
+
+  saveCart();
+}
+
+/* UPDATE RECEIPT */
+
+function updateReceipt() {
+  const basketItems = document.getElementById("basketItems");
+
+  if (cart.length === 0) {
+    basketItems.innerHTML = `
+      <div class="receipt-empty">
+        Your little basket is empty ♡
+      </div>
+    `;
+  } else {
+    basketItems.innerHTML = cart.map((item, index) => `
+      <div class="receipt-row">
+        <span>${item.name}</span>
+        <span>
+          ₹${item.price}
+          <button onclick="removeProduct(${index})">Remove</button>
+        </span>
+      </div>
+    `).join("");
+  }
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+  document.getElementById("total").textContent = "₹" + total;
+  document.getElementById("subtotal").textContent = "₹" + total;
+  document.getElementById("itemCount").textContent = cart.length;
+}
+
+/* UPDATE BASKET */
+
+function updateBasket() {
+  renderBasketProducts();
+  updateReceipt();
+}
+
+/* REMOVE PRODUCT */
+
+function removeProduct(index) {
+  cart.splice(index, 1);
+  saveCart();
+  updateBasket();
+  renderCatalog();
+}
+
+
+/* DOWNLOAD BASKET OR RECEIPT AS A PNG IMAGE */
+
+
+async function downloadAsImage(elementId, filename) {
+  const element = document.getElementById(elementId);
+  if (!element) return;
+
+  const button = element.querySelector(".download-icon-button");
+
+  if (button) button.disabled = true;
+
+  try {
+    // Wait until all basket/receipt images have loaded.
+    const images = Array.from(element.querySelectorAll("img"));
+
+    await Promise.all(images.map(img => {
+      if (img.complete && img.naturalWidth > 0) {
+        return Promise.resolve();
+      }
+
+      return new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+      });
+    }));
+
+    const canvas = await html2canvas(element, {
+      scale: 3,
+      backgroundColor: elementId === "basketStage" ? "#fff0bd" : "#fffdf7",
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      imageTimeout: 15000,
+      ignoreElements: node =>
+        node.classList?.contains("download-icon-button")
+    });
+
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(resolve, "image/png");
+    });
+
+    if (!blob) {
+      throw new Error("Could not create the PNG image.");
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+  } catch (error) {
+    console.error("Download error:", error);
+    alert("Could not download the image. Please try again.");
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+/* INITIALISE */
+
+renderCatalog();
+updateBasket();
+</script>
+
+</body>
+</html>

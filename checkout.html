@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Doodle & Daydream</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=DM+Sans:wght@400;500;600;700&family=Purple+Purse&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --butter: #fff0bd;
+  --lavender: #aaa2cf;
+  --blue: #b9cce0;
+  --pink: #eacbd4;
+  --ink: #514b55;
+  --muted: #948b91;
+  --green: #829b7c;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--butter);
+  color: var(--ink);
+}
+
+.navbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  border-bottom: 1px solid #e7d9b2;
+  background: var(--butter);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--lavender);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.brand-name {
+  font-family: 'Bitcount Single', sans-serif;
+  font-size: 21px;
+  color: var(--lavender);
+}
+
+.brand-tagline {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--lavender);
+}
+
+.nav-basket {
+  background: #e9dfef;
+  padding: 10px 17px;
+  border-radius: 30px;
+  color: #766a9e !important;
+}
+
+.page-heading {
+  text-align: center;
+  padding: 35px 20px 25px;
+}
+
+.page-heading h1 {
+  font-family: 'Bitcount Single', sans-serif;
+  color: var(--lavender);
+  font-size: clamp(32px, 4vw, 45px);
+  font-weight: 500;
+}
+
+.page-heading p {
+  font-family: 'Purple Purse', cursive;
+  color: #947cae;
+  font-size: 23px;
+  margin-top: 5px;
+}
+
+.checkout-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 25px 60px;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.checkout-card {
+  background: #fffdf7;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px #927c5620;
+}
+
+.section-title {
+  font-family: 'Bitcount Single', sans-serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--lavender);
+  margin-bottom: 22px;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #e5dce0;
+  border-radius: 8px;
+  background: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--lavender);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.delivery-options,
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e5dce0;
+  border-radius: 9px;
+  padding: 13px;
+  cursor: pointer;
+  background: white;
+}
+
+.option-card:has(input:checked) {
+  border-color: var(--lavender);
+  background: #f8f5fc;
+}
+
+.option-card input {
+  accent-color: var(--lavender);
+}
+
+.option-text {
+  flex: 1;
+}
+
+.option-text strong {
+  display: block;
+  font-size: 12px;
+}
+
+.option-text small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.option-price {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 330px;
+  overflow-y: auto;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.order-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  background: #f8f4e9;
+  border-radius: 9px;
+  padding: 5px;
+}
+
+.order-item-details {
+  flex: 1;
+}
+
+.order-item-details strong {
+  display: block;
+  font-size: 12px;
+}
+
+.order-item-details small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.order-item-price {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.summary-divider {
+  border: none;
+  border-top: 1px dashed #d7cbd0;
+  margin: 20px 0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.summary-total {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.place-order {
+  width: 100%;
+  margin-top: 15px;
+  border: none;
+  border-radius: 30px;
+  padding: 14px;
+  background: var(--lavender);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.place-order:hover {
+  background: #9186bb;
+  transform: translateY(-2px);
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.empty-cart a {
+  color: #947cae;
+  font-weight: 700;
+}
+
+.demo-note {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.confirmation {
+  display: none;
+  max-width: 550px;
+  margin: 40px auto 70px;
+  padding: 45px 30px;
+  text-align: center;
+  background: #fffdf7;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #927c5620;
+}
+
+.confirmation-icon {
+  font-size: 50px;
+  color: var(--green);
+}
+
+.confirmation h2 {
+  font-family: 'Bitcount Single', sans-serif;
+  color: var(--lavender);
+  font-size: 30px;
+  font-weight: 500;
+  margin: 15px 0 8px;
+}
+
+.confirmation p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.back-button {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 12px 23px;
+  background: var(--lavender);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media(max-width: 950px) {
+  .navbar {
+    height: auto;
+    min-height: 68px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .checkout-container {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+  }
+}
+
+@media(max-width: 480px) {
+  .checkout-container {
+    padding: 10px 14px 40px;
+  }
+
+  .checkout-card {
+    padding: 20px 16px;
+  }
+
+  .nav-links {
+    gap: 6px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .nav-basket {
+    padding: 8px 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand">
+    <div class="brand-logo">✿</div>
+    <div>
+      <div class="brand-name">doodle & daydream</div>
+      <div class="brand-tagline">LITTLE THINGS, BIG JOY</div>
+    </div>
+  </a>
+
+  <nav class="nav-links">
+    <a href="index.html">Our story</a>
+    <a href="explore.html">Explore products</a>
+    <a href="customize.html">Build your kit</a>
+    <a href="checkout.html" class="nav-basket active">My basket ♡</a>
+  </nav>
+</header>
+
+<section class="page-heading">
+  <h1>Almost yours!</h1>
+  <p>just a few little details ♡</p>
+</section>
+
+<main class="checkout-container" id="checkoutContainer">
+
+  <!-- CUSTOMER DETAILS -->
+
+  <section class="checkout-card">
+
+    <h2 class="section-title">Your details</h2>
+
+    <form id="checkoutForm">
+
+      <div class="form-group">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Your name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone number</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="10-digit mobile number"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Delivery address</label>
+        <textarea id="address" name="address" placeholder="House number, street, area..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="pincode">PIN code</label>
+        <input
+          type="text"
+          id="pincode"
+          name="pincode"
+          placeholder="6-digit PIN code"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          required>
+      </div>
+
+      <hr class="summary-divider">
+
+      <h2 class="section-title">Delivery option</h2>
+
+      <div class="delivery-options">
+
+        <label class="option-card">
+          <input type="radio" name="delivery" value="standard" checked>
+          <span class="option-text">
+            <strong>Standard delivery</strong>
+            <small>Delivery in 5–7 business days</small>
+          </span>
+          <span class="option-price">FREE</span>
+        </label>
+
+        <label class="option-card">
+          <input type="radio" name="delivery" value="express">
+          <span class="option-text">
+            <strong>Express delivery</strong>
+            <small>Delivery in 2–3 business days</small>
+          </span>
+          <span class="option-price">₹49</span>
+        </label>
+
+      </div>
+
+      <hr class="summary-divider">
+
+      <h2 class="section-title">Payment method</h2>
+
+      <div class="payment-options">
+
+        <label class="option-card">
+          <input type="radio" name="payment" value="UPI" checked>
+          <span class="option-text">
+            <strong>UPI</strong>
+            <small>Google Pay, PhonePe, Paytm etc.</small>
+          </span>
+        </label>
+
+        <label class="option-card">
+          <input type="radio" name="payment" value="Cash on Delivery">
+          <span class="option-text">
+            <strong>Cash on Delivery</strong>
+            <small>Pay when your order arrives</small>
+          </span>
+        </label>
+
+      </div>
+
+      <p class="demo-note">
+        This is a website prototype. No real payment will be collected.
+      </p>
+
+      <button type="submit" class="place-order">
+        Place my order ♡
+      </button>
+
+    </form>
+  </section>
+
+  <!-- ORDER SUMMARY -->
+
+  <aside class="checkout-card">
+
+    <h2 class="section-title">Your little order</h2>
+
+    <div class="order-items" id="orderItems"></div>
+
+    <hr class="summary-divider">
+
+    <div class="summary-row">
+      <span>Items</span>
+      <span id="summaryCount">0</span>
+    </div>
+
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <span id="summarySubtotal">₹0</span>
+    </div>
+
+    <div class="summary-row">
+      <span>Delivery</span>
+      <span id="deliveryCost">FREE</span>
+    </div>
+
+    <hr class="summary-divider">
+
+    <div class="summary-row summary-total">
+      <span>Total</span>
+      <span id="summaryTotal">₹0</span>
+    </div>
+
+    <p class="demo-note">
+      A little stationery, a lot of happiness. Thank you for shopping with us!
+    </p>
+
+  </aside>
+
+</main>
+
+<!-- ORDER CONFIRMATION -->
+
+<section class="confirmation" id="confirmation">
+
+  <div class="confirmation-icon">♡</div>
+
+  <h2>Thank you for your order!</h2>
+
+  <p>
+    Your little stationery bundle is getting ready.
+    <br>
+    We hope it brings you lots of joy!
+  </p>
+
+  <p id="orderDetails"></p>
+
+  <a href="index.html" class="back-button">
+    Back to home
+  </a>
+
+</section>
+
+<script>
+const CART_KEY = "doodleDaydreamCart";
+
+let cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+
+const orderItems = document.getElementById("orderItems");
+const checkoutForm = document.getElementById("checkoutForm");
+
+function imagePath(filename) {
+  return "images/" + encodeURIComponent(filename);
+}
+
+function getSubtotal() {
+  return cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+}
+
+function getDeliveryCost() {
+  const selectedDelivery = document.querySelector(
+    'input[name="delivery"]:checked'
+  );
+
+  return selectedDelivery && selectedDelivery.value === "express" ? 49 : 0;
+}
+
+function formatRupees(amount) {
+  return "₹" + amount;
+}
+
+function renderOrderSummary() {
+
+  if (cart.length === 0) {
+    orderItems.innerHTML = `
+      <div class="empty-cart">
+        Your basket is waiting for something lovely ♡
+        <br>
+        <a href="explore.html">Explore products</a> and
+        <a href="customize.html">build your kit</a>.
+      </div>
+    `;
+
+    document.getElementById("summaryCount").textContent = "0";
+    document.getElementById("summarySubtotal").textContent = "₹0";
+    document.getElementById("deliveryCost").textContent = "FREE";
+    document.getElementById("summaryTotal").textContent = "₹0";
+
+    checkoutForm.querySelector(".place-order").disabled = true;
+    checkoutForm.querySelector(".place-order").style.opacity = ".5";
+
+    return;
+  }
+
+  checkoutForm.querySelector(".place-order").disabled = false;
+  checkoutForm.querySelector(".place-order").style.opacity = "1";
+
+  orderItems.innerHTML = cart.map(item => `
+    <div class="order-item">
+      <img src="${imagePath(item.image)}" alt="${item.name}">
+
+      <div class="order-item-details">
+        <strong>${item.name}</strong>
+        <small>Stationery favourite</small>
+      </div>
+
+      <span class="order-item-price">
+        ₹${item.price}
+      </span>
+    </div>
+  `).join("");
+
+  document.getElementById("summaryCount").textContent = cart.length;
+
+  document.getElementById("summarySubtotal").textContent =
+    formatRupees(getSubtotal());
+
+  updateTotal();
+}
+
+function updateTotal() {
+  const delivery = getDeliveryCost();
+  const total = getSubtotal() + delivery;
+
+  document.getElementById("deliveryCost").textContent =
+    delivery === 0 ? "FREE" : formatRupees(delivery);
+
+  document.getElementById("summaryTotal").textContent =
+    formatRupees(total);
+}
+
+document.querySelectorAll('input[name="delivery"]').forEach(input => {
+  input.addEventListener("change", updateTotal);
+});
+
+checkoutForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (cart.length === 0) {
+    alert("Your basket is empty! Add something lovely first.");
+    return;
+  }
+
+  if (!checkoutForm.reportValidity()) return;
+
+  const customerName = document.getElementById("fullName").value.trim();
+  const payment = document.querySelector('input[name="payment"]:checked').value;
+  const total = getSubtotal() + getDeliveryCost();
+
+  document.getElementById("checkoutContainer").style.display = "none";
+  document.querySelector(".page-heading").style.display = "none";
+
+  const confirmation = document.getElementById("confirmation");
+  confirmation.style.display = "block";
+
+  document.getElementById("orderDetails").textContent =
+    `Order total: ${formatRupees(total)} · Payment: ${payment}`;
+
+  confirmation.querySelector("h2").textContent =
+    `Thank you, ${customerName}!`;
+
+  // Clear the basket after the demo order is placed.
+  localStorage.removeItem(CART_KEY);
+});
+
+renderOrderSummary();
+</script>
+
+</body>
+</html>

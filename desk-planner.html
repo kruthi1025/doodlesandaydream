@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Desk Planner | Doodle & Daydream</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=DM+Sans:wght@400;500;600;700&family=Purple+Purse&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --butter: #fff0bd;
+  --lavender: #aaa2cf;
+  --blue: #b9cce0;
+  --pink: #eacbd4;
+  --ink: #514b55;
+  --muted: #948b91;
+  --cream: #fffaf0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--butter);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  background: var(--cream);
+  border-bottom: 1px solid #eadfc9;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  background: var(--lavender);
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.brand-name {
+  font-family: 'Bitcount Single', sans-serif;
+  font-size: 20px;
+  color: var(--lavender);
+}
+
+.brand-tagline {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.nav-back {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #83759e;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+  text-align: center;
+  padding: 38px 20px 25px;
+}
+
+.page-header .eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.page-header h1 {
+  font-family: 'Bitcount Single', sans-serif;
+  color: #a47791;
+  font-weight: 500;
+  font-size: clamp(37px, 5vw, 60px);
+}
+
+.page-header p {
+  font-family: 'Purple Purse', cursive;
+  color: #947cae;
+  font-size: 23px;
+  margin-top: 7px;
+}
+
+/* MAIN PLANNER */
+
+.planner {
+  width: min(1400px, 94%);
+  margin: 0 auto 55px;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* PRODUCT TRAY */
+
+.sidebar {
+  background: var(--cream);
+  border-radius: 18px;
+  padding: 20px;
+  position: sticky;
+  top: 15px;
+  max-height: 760px;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  font-family: 'Bitcount Single', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  color: #887eae;
+}
+
+.sidebar-intro {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 7px 0 17px;
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.filter-button {
+  border: 1px solid #e1d8e9;
+  border-radius: 20px;
+  background: transparent;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 10px;
+  color: #827795;
+  cursor: pointer;
+}
+
+.filter-button.active {
+  background: var(--lavender);
+  color: white;
+  border-color: var(--lavender);
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.product-tile {
+  background: white;
+  border: 1px solid #f0e8df;
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: .2s;
+}
+
+.product-tile:hover {
+  border-color: var(--lavender);
+  transform: translateY(-2px);
+}
+
+.product-tile:active {
+  cursor: grabbing;
+}
+
+.product-tile img {
+  width: 100%;
+  height: 76px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.product-tile strong {
+  display: block;
+  font-size: 10px;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+
+.product-tile small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* WORKSPACE */
+
+.workspace {
+  min-width: 0;
+  background: var(--cream);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.workspace-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.workspace-toolbar h2 {
+  font-family: 'Bitcount Single', sans-serif;
+  font-size: 23px;
+  font-weight: 500;
+  color: #887eae;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.small-button {
+  border: 1px solid #ded4e8;
+  border-radius: 20px;
+  padding: 8px 12px;
+  background: white;
+  font-family: inherit;
+  font-size: 10px;
+  color: #827795;
+  cursor: pointer;
+}
+
+.small-button:hover {
+  background: #eee9f5;
+}
+
+/* DESK */
+
+.desk {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.45 / 1;
+  min-height: 350px;
+  overflow: hidden;
+  border: 9px solid white;
+  border-radius: 15px;
+  background-color: #dce8e7;
+  background-image:
+    linear-gradient(#ffffff24 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff24 1px, transparent 1px);
+  background-size: 35px 35px;
+  box-shadow: inset 0 0 25px #00000008;
+  touch-action: none;
+}
+
+.desk::before {
+  content: "MY LITTLE DESK";
+  position: absolute;
+  top: 17px;
+  left: 20px;
+  font-family: 'Bitcount Single', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #657e7b80;
+  pointer-events: none;
+}
+
+.desk.empty::after {
+  content: "Drag your favourite stationery here ♡";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 80%;
+  font-family: 'Purple Purse', cursive;
+  font-size: clamp(19px, 2.5vw, 27px);
+  color: #6d8581;
+  pointer-events: none;
+}
+
+/* DESK ITEMS */
+
+.desk-item {
+  position: absolute;
+  width: 19%;
+  height: 25%;
+  min-width: 65px;
+  min-height: 70px;
+  object-fit: contain;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(3px 6px 4px #00000030);
+  transform: translate(-50%, -50%);
+}
+
+.desk-item.selected {
+  outline: 1px dashed #8e7db4;
+  outline-offset: 5px;
+  border-radius: 5px;
+}
+
+.desk-item:active {
+  cursor: grabbing;
+}
+
+/* DESK SETTINGS */
+
+.desk-settings {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 17px 2px 5px;
+}
+
+.setting-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #81758d;
+  margin-bottom: 8px;
+}
+
+.swatches {
+  display: flex;
+  gap: 9px;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid white;
+  outline: 1px solid #d6ccd6;
+  cursor: pointer;
+}
+
+.swatch.active {
+  outline: 2px solid #8375a5;
+}
+
+.selected-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selected-tools span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.delete-button {
+  border: none;
+  background: #f3dce1;
+  color: #a46c7b;
+  border-radius: 20px;
+  padding: 9px 13px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delete-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* BOTTOM BAR */
+
+.bottom-bar {
+  margin-top: 17px;
+  background: #f4edf4;
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.bottom-bar p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #857b88;
+}
+
+.bottom-bar strong {
+  color: #766a9e;
+}
+
+.shop-button {
+  border: none;
+  background: var(--lavender);
+  color: white;
+  border-radius: 25px;
+  padding: 13px 20px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.shop-button:hover {
+  background: #9186bb;
+  transform: translateY(-2px);
+}
+
+.shop-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+  .planner {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .product-tile img {
+    height: 65px;
+  }
+
+  .desk {
+    aspect-ratio: 1.1 / 1;
+  }
+}
+
+@media(max-width: 520px) {
+  .navbar {
+    padding: 12px 18px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .page-header {
+    padding-top: 28px;
+  }
+
+  .planner {
+    width: 96%;
+  }
+
+  .workspace {
+    padding: 10px;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .desk {
+    min-height: 300px;
+    aspect-ratio: .95 / 1;
+  }
+
+  .desk-item {
+    width: 25%;
+    height: 21%;
+  }
+
+  .workspace-toolbar h2 {
+    font-size: 20px;
+  }
+
+  .bottom-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .shop-button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <a href="index.html" class="brand">
+    <div class="brand-logo">✿</div>
+    <div>
+      <div class="brand-name">doodle & daydream</div>
+      <div class="brand-tagline">LITTLE THINGS, BIG JOY</div>
+    </div>
+  </a>
+
+  <a href="index.html" class="nav-back">← Back to home</a>
+
+</header>
+
+
+<section class="page-header">
+  <p class="eyebrow">A SPACE FOR YOUR IMAGINATION</p>
+  <h1>My little desk planner</h1>
+  <p>Move things around. Make yourself at home ♡</p>
+</section>
+
+
+<main class="planner">
+
+  <!-- PRODUCT SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <h2>Pick your goodies</h2>
+
+    <p class="sidebar-intro">
+      Drag a product onto your desk. You can move it around
+      and create your own little setup.
+    </p>
+
+    <div class="category-filter" id="categoryFilter"></div>
+
+    <div class="product-list" id="productList"></div>
+
+  </aside>
+
+
+  <!-- DESK WORKSPACE -->
+
+  <section class="workspace">
+
+    <div class="workspace-toolbar">
+
+      <h2>My dream desk ✿</h2>
+
+      <div class="toolbar-actions">
+        <button class="small-button" id="undoButton">↶ Undo</button>
+        <button class="small-button" id="clearButton">Clear desk</button>
+      </div>
+
+    </div>
+
+
+    <div class="desk empty" id="desk"></div>
+
+
+    <div class="desk-settings">
+
+      <div>
+        <p class="setting-label">Choose your desk colour</p>
+
+        <div class="swatches">
+          <button class="swatch active" data-colour="#dce8e7" style="background:#dce8e7" aria-label="Sage desk"></button>
+          <button class="swatch" data-colour="#f4dce2" style="background:#f4dce2" aria-label="Pink desk"></button>
+          <button class="swatch" data-colour="#e5e0f1" style="background:#e5e0f1" aria-label="Lavender desk"></button>
+          <button class="swatch" data-colour="#fff0bd" style="background:#fff0bd" aria-label="Butter desk"></button>
+          <button class="swatch" data-colour="#dce5f0" style="background:#dce5f0" aria-label="Blue desk"></button>
+        </div>
+      </div>
+
+      <div class="selected-tools">
+        <span id="selectedMessage">Select an item to remove it</span>
+        <button class="delete-button" id="deleteButton" disabled>
+          Remove selected
+        </button>
+      </div>
+
+    </div>
+
+
+    <div class="bottom-bar">
+
+      <p>
+        <strong id="itemCount">0 items on your desk</strong><br>
+        Happy with your setup? Add your picks to your favourites.
+      </p>
+
+      <button class="shop-button" id="shopButton" disabled>
+        ♡ Shop this setup →
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+
+/* PRODUCT DATABASE - MATCHES YOUR EXISTING WEBSITE */
+
+const categories = [
+  {
+    name: "Pouches",
+    products: [
+      {name:"Cloud Blue Pouch", image:"pouch 2.png", price:199},
+      {name:"Cute Sticker Pouch", image:"pouch 1.png", price:199},
+      {name:"Butterfly Blue Pouch", image:"pouch 3.png", price:199}
+    ]
+  },
+  {
+    name: "Pencils",
+    products: [
+      {name:"Pencil Set 01", image:"Pencil 1.png", price:25},
+      {name:"Pastel Pencil Set", image:"Pencil 2.png", price:25},
+      {name:"Pink Pencil Set", image:"Pencil 3.png", price:30}
+    ]
+  },
+  {
+    name: "Scissors",
+    products: [
+      {name:"Mint Scissors", image:"sc 1.png", price:45},
+      {name:"Lavender Scissors", image:"sc 2.png", price:45}
+    ]
+  },
+  {
+    name: "Highlighters",
+    products: [
+      {name:"Pastel Highlighters", image:"highlighter 3.png", price:60},
+      {name:"Colour Highlighters", image:"highlighter1.png", price:60},
+      {name:"Mini Highlighters", image:"highlighter 2.png", price:50}
+    ]
+  },
+  {
+    name: "Staplers",
+    products: [
+      {name:"Pink Mini Stapler", image:"stapler .1.png", price:65},
+      {name:"Blue Mini Stapler", image:"stapler 2.png", price:65}
+    ]
+  },
+  {
+    name: "Pens",
+    products: [
+      {name:"Colour Marker Set", image:"pens 2.png", price:90},
+      {name:"Pastel Pen Set", image:"pens 1.png", price:75}
+    ]
+  },
+  {
+    name: "Notebooks",
+    products: [
+      {name:"Pink Striped Notebook", image:"book 1.png", price:120},
+      {name:"Blue Striped Notebook", image:"book 2.png", price:120},
+      {name:"Minimal Notebook", image:"book 3.png", price:120}
+    ]
+  }
+];
+
+const FAVOURITES_KEY = "doodleDaydreamFavourites";
+
+const desk = document.getElementById("desk");
+const productList = document.getElementById("productList");
+const categoryFilter = document.getElementById("categoryFilter");
+
+let activeCategory = "All";
+let sceneItems = [];
+let selectedItemId = null;
+let undoStack = [];
+let nextItemId = 1;
+
+
+/* HELPERS */
+
+function imagePath(filename) {
+  return "images/" + encodeURIComponent(filename);
+}
+
+function getProductId(categoryIndex, productIndex) {
+  return categoryIndex + "-" + productIndex;
+}
+
+function getAllProducts() {
+  return categories.flatMap((category, categoryIndex) =>
+    category.products.map((product, productIndex) => ({
+      ...product,
+      category: category.name,
+      categoryIndex,
+      productIndex,
+      id: getProductId(categoryIndex, productIndex)
+    }))
+  );
+}
+
+function getProduct(id) {
+  return getAllProducts().find(product => product.id === id);
+}
+
+
+/* CATEGORY FILTER */
+
+function renderFilters() {
+  const names = ["All", ...categories.map(category => category.name)];
+
+  categoryFilter.innerHTML = names.map(name => `
+    <button
+      class="filter-button ${activeCategory === name ? "active" : ""}"
+      data-category="${name}">
+      ${name}
+    </button>
+  `).join("");
+
+  categoryFilter.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+      renderFilters();
+      renderProducts();
+    });
+  });
+}
+
+
+/* PRODUCT TRAY */
+
+function renderProducts() {
+  const products = getAllProducts().filter(product =>
+    activeCategory === "All" || product.category === activeCategory
+  );
+
+  productList.innerHTML = products.map(product => `
+    <div
+      class="product-tile"
+      data-product-id="${product.id}"
+      title="Drag ${product.name} onto your desk">
+
+      <img src="${imagePath(product.image)}" alt="${product.name}">
+
+      <strong>${product.name}</strong>
+      <small>₹${product.price}</small>
+
+    </div>
+  `).join("");
+
+  productList.querySelectorAll(".product-tile").forEach(tile => {
+    tile.addEventListener("pointerdown", event => {
+      if (event.button !== 0) return;
+
+      const product = getProduct(tile.dataset.productId);
+      if (!product) return;
+
+      event.preventDefault();
+      addNewDeskItem(product, event.clientX, event.clientY);
+    });
+  });
+}
+
+
+/* UNDO */
+
+function saveUndoState() {
+  undoStack.push(JSON.stringify(sceneItems));
+
+  if (undoStack.length > 30) {
+    undoStack.shift();
+  }
+}
+
+function undo() {
+  if (!undoStack.length) return;
+
+  sceneItems = JSON.parse(undoStack.pop());
+  selectedItemId = null;
+  renderDesk();
+  updateControls();
+}
+
+
+/* ADD A NEW PRODUCT TO THE DESK */
+
+function addNewDeskItem(product, clientX, clientY) {
+  const bounds = desk.getBoundingClientRect();
+
+  const x = Math.max(
+    12,
+    Math.min(88, ((clientX - bounds.left) / bounds.width) * 100)
+  );
+
+  const y = Math.max(
+    18,
+    Math.min(85, ((clientY - bounds.top) / bounds.height) * 100)
+  );
+
+  saveUndoState();
+
+  const item = {
+    instanceId: nextItemId++,
+    productId: product.id,
+    x,
+    y,
+    rotation: Math.round(Math.random() * 16 - 8),
+    scale: 1
+  };
+
+  sceneItems.push(item);
+  selectedItemId = item.instanceId;
+
+  renderDesk();
+  updateControls();
+
+  const element = desk.querySelector(
+    `[data-instance-id="${item.instanceId}"]`
+  );
+
+  if (element) {
+    beginDrag(element, clientX, clientY, true);
+  }
+}
+
+
+/* DESK RENDERING */
+
+function renderDesk() {
+  desk.innerHTML = "";
+
+  desk.classList.toggle("empty", sceneItems.length === 0);
+
+  sceneItems.forEach(item => {
+    const product = getProduct(item.productId);
+    if (!product) return;
+
+    const image = document.createElement("img");
+
+    image.src = imagePath(product.image);
+    image.alt = product.name;
+    image.className = "desk-item";
+
+    image.dataset.instanceId = item.instanceId;
+
+    image.draggable = false;
+
+    image.style.left = item.x + "%";
+    image.style.top = item.y + "%";
+    image.style.transform =
+      `translate(-50%, -50%) rotate(${item.rotation}deg) scale(${item.scale})`;
+
+    if (item.instanceId === selectedItemId) {
+      image.classList.add("selected");
+    }
+
+    image.addEventListener("pointerdown", event => {
+      if (event.button !== 0) return;
+
+      event.preventDefault();
+      selectedItemId = item.instanceId;
+
+      renderDesk();
+      updateControls();
+
+      const selectedElement = desk.querySelector(
+        `[data-instance-id="${item.instanceId}"]`
+      );
+
+      if (selectedElement) {
+        beginDrag(selectedElement, event.clientX, event.clientY, false);
+      }
+    });
+
+    image.addEventListener("click", () => {
+      selectedItemId = item.instanceId;
+      renderDesk();
+      updateControls();
+    });
+
+    desk.appendChild(image);
+  });
+}
+
+
+/* POINTER-BASED DRAGGING
+   Works with mouse, trackpad and touch. */
+
+function beginDrag(element, startClientX, startClientY, isNew) {
+  const instanceId = Number(element.dataset.instanceId);
+  const item = sceneItems.find(entry => entry.instanceId === instanceId);
+
+  if (!item) return;
+
+  if (!isNew) saveUndoState();
+
+  const startX = startClientX;
+  const startY = startClientY;
+  const originalX = item.x;
+  const originalY = item.y;
+
+  element.style.zIndex = "100";
+
+  function move(event) {
+    const bounds = desk.getBoundingClientRect();
+
+    const deltaX = ((event.clientX - startX) / bounds.width) * 100;
+    const deltaY = ((event.clientY - startY) / bounds.height) * 100;
+
+    item.x = Math.max(5, Math.min(95, originalX + deltaX));
+    item.y = Math.max(10, Math.min(92, originalY + deltaY));
+
+    element.style.left = item.x + "%";
+    element.style.top = item.y + "%";
+  }
+
+  function stop() {
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", stop);
+    window.removeEventListener("pointercancel", stop);
+
+    element.style.zIndex = "";
+
+    updateControls();
+  }
+
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", stop, {once: true});
+  window.addEventListener("pointercancel", stop, {once: true});
+}
+
+
+/* SELECTED ITEM AND CONTROLS */
+
+function updateControls() {
+  const count = sceneItems.length;
+
+  document.getElementById("itemCount").textContent =
+    count + (count === 1 ? " item on your desk" : " items on your desk");
+
+  document.getElementById("shopButton").disabled = count === 0;
+
+  const selected = sceneItems.find(
+    item => item.instanceId === selectedItemId
+  );
+
+  document.getElementById("deleteButton").disabled = !selected;
+
+  document.getElementById("selectedMessage").textContent = selected
+    ? getProduct(selected.productId).name + " selected"
+    : "Select an item to remove it";
+}
+
+
+/* REMOVE SELECTED */
+
+function removeSelected() {
+  if (selectedItemId === null) return;
+
+  saveUndoState();
+
+  sceneItems = sceneItems.filter(
+    item => item.instanceId !== selectedItemId
+  );
+
+  selectedItemId = null;
+
+  renderDesk();
+  updateControls();
+}
+
+
+/* CLEAR DESK */
+
+function clearDesk() {
+  if (sceneItems.length === 0) return;
+
+  saveUndoState();
+
+  sceneItems = [];
+  selectedItemId = null;
+
+  renderDesk();
+  updateControls();
+}
+
+
+/* BACKGROUND COLOURS */
+
+document.querySelectorAll(".swatch").forEach(swatch => {
+  swatch.addEventListener("click", () => {
+    document.querySelectorAll(".swatch").forEach(button => {
+      button.classList.remove("active");
+    });
+
+    swatch.classList.add("active");
+
+    desk.style.backgroundColor = swatch.dataset.colour;
+  });
+});
+
+
+/* SHOP THIS SETUP
+   Save the scene products as favourites using the same
+   localStorage key as the existing Explore page. */
+
+function shopSetup() {
+  if (sceneItems.length === 0) return;
+
+  const existing = JSON.parse(
+    localStorage.getItem(FAVOURITES_KEY) || "[]"
+  );
+
+  const selectedProductIds = sceneItems.map(item => item.productId);
+
+  const updated = [...new Set([
+    ...existing,
+    ...selectedProductIds
+  ])];
+
+  localStorage.setItem(
+    FAVOURITES_KEY,
+    JSON.stringify(updated)
+  );
+
+  window.location.href = "customize.html";
+}
+
+
+/* BUTTON EVENTS */
+
+document.getElementById("deleteButton").addEventListener(
+  "click", removeSelected
+);
+
+document.getElementById("clearButton").addEventListener(
+  "click", clearDesk
+);
+
+document.getElementById("undoButton").addEventListener(
+  "click", undo
+);
+
+document.getElementById("shopButton").addEventListener(
+  "click", shopSetup
+);
+
+
+/* INITIALISE */
+
+renderFilters();
+renderProducts();
+renderDesk();
+updateControls();
+
+</script>
+
+</body>
+</html>

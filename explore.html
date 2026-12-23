@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Products | Doodle & Daydream</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=DM+Sans:wght@400;500;600;700&family=Purple+Purse&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --butter: #fff0bd;
+  --lavender: #aaa2cf;
+  --blue: #b9cce0;
+  --pink: #eacbd4;
+  --ink: #514b55;
+  --muted: #948b91;
+  --green: #829b7c;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--butter);
+  color: var(--ink);
+}
+
+.navbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  border-bottom: 1px solid #e7d9b2;
+  background: var(--butter);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--lavender);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.brand-name {
+  font-family: 'Bitcount Single', sans-serif;
+  font-size: 21px;
+  color: var(--lavender);
+}
+
+.brand-tagline {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--lavender);
+}
+
+.nav-basket {
+  background: #e9dfef;
+  padding: 10px 17px;
+  border-radius: 30px;
+  color: #766a9e !important;
+}
+
+.page-heading {
+  text-align: center;
+  padding: 42px 20px 25px;
+}
+
+.page-heading h1 {
+  font-family: 'Bitcount Single', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  color: var(--lavender);
+}
+
+.page-heading p {
+  font-family: 'Purple Purse', cursive;
+  color: #947cae;
+  font-size: 24px;
+  margin-top: 5px;
+}
+
+.favourite-count {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.catalog {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 5% 60px;
+}
+
+.category-section {
+  margin-bottom: 42px;
+}
+
+.category-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px dashed #d5c7a5;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  position: relative;
+  background: #fffdf7;
+  border-radius: 15px;
+  padding: 18px 15px 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px #927c5620;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #927c5630;
+}
+
+.product-image-wrap {
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image {
+  max-width: 100%;
+  width: 165px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.product-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.product-price {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.favourite-button {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #f7edf0;
+  color: #b38c9b;
+  font-size: 21px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.favourite-button:hover {
+  transform: scale(1.12);
+}
+
+.favourite-button.favourited {
+  background: #e9dfef;
+  color: #947cae;
+}
+
+.favourite-label {
+  font-size: 11px;
+  color: var(--green);
+  min-height: 15px;
+  margin-top: 8px;
+}
+
+.empty-note {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+}
+
+@media(max-width: 950px) {
+  .navbar {
+    height: auto;
+    min-height: 68px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width: 480px) {
+  .catalog {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .product-grid {
+    gap: 12px;
+  }
+
+  .product-image-wrap {
+    height: 130px;
+  }
+
+  .product-image {
+    height: 125px;
+  }
+
+  .product-card {
+    padding: 14px 9px;
+  }
+
+  .product-name {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand">
+    <div class="brand-logo">✿</div>
+    <div>
+      <div class="brand-name">doodle & daydream</div>
+      <div class="brand-tagline">LITTLE THINGS, BIG JOY</div>
+    </div>
+  </a>
+
+  <nav class="nav-links">
+    <a href="index.html">Our story</a>
+    <a href="explore.html" class="active">Explore products</a>
+    <a href="customize.html">Build your kit</a>
+    <a href="checkout.html" class="nav-basket">My basket ♡</a>
+  </nav>
+</header>
+
+<section class="page-heading">
+  <h1>Explore the little things</h1>
+  <p>find the things that make you smile ♡</p>
+  <div class="favourite-count" id="favouriteCount">0 favourites saved</div>
+</section>
+
+<main class="catalog" id="catalog"></main>
+
+<script>
+const categories = [
+  {
+    name: "Pouches",
+    products: [
+      {name:"Cloud Blue Pouch", image:"pouch 2.png", price:199, size:235},
+      {name:"Cute Sticker Pouch", image:"pouch 1.png", price:199, size:235},
+      {name:"Butterfly Blue Pouch", image:"pouch 3.png", price:199, size:235}
+    ]
+  },
+  {
+    name: "Pencils",
+    products: [
+      {name:"Pencil Set 01", image:"Pencil 1.png", price:25, size:195},
+      {name:"Pastel Pencil Set", image:"Pencil 2.png", price:25, size:195},
+      {name:"Pink Pencil Set", image:"Pencil 3.png", price:30, size:195}
+    ]
+  },
+  {
+    name: "Scissors",
+    products: [
+      {name:"Mint Scissors", image:"sc 1.png", price:45, size:185},
+      {name:"Lavender Scissors", image:"sc 2.png", price:45, size:185}
+    ]
+  },
+  {
+    name: "Highlighters",
+    products: [
+      {name:"Pastel Highlighters", image:"highlighter 3.png", price:60, size:205},
+      {name:"Colour Highlighters", image:"highlighter1.png", price:60, size:205},
+      {name:"Mini Highlighters", image:"highlighter 2.png", price:50, size:195}
+    ]
+  },
+  {
+    name: "Staplers",
+    products: [
+      {name:"Pink Mini Stapler", image:"stapler .1.png", price:65, size:180},
+      {name:"Blue Mini Stapler", image:"stapler 2.png", price:65, size:180}
+    ]
+  },
+  {
+    name: "Pens",
+    products: [
+      {name:"Colour Marker Set", image:"pens 2.png", price:90, size:200},
+      {name:"Pastel Pen Set", image:"pens 1.png", price:75, size:190}
+    ]
+  },
+  {
+    name: "Notebooks",
+    products: [
+      {name:"Pink Striped Notebook", image:"book 1.png", price:120, size:210},
+      {name:"Blue Striped Notebook", image:"book 2.png", price:120, size:210},
+      {name:"Minimal Notebook", image:"book 3.png", price:120, size:210}
+    ]
+  }
+];
+
+const FAVOURITES_KEY = "doodleDaydreamFavourites";
+
+function getFavourites() {
+  return JSON.parse(localStorage.getItem(FAVOURITES_KEY) || "[]");
+}
+
+function saveFavourites(favourites) {
+  localStorage.setItem(FAVOURITES_KEY, JSON.stringify(favourites));
+}
+
+function imagePath(filename) {
+  return "images/" + encodeURIComponent(filename);
+}
+
+function productId(categoryIndex, productIndex) {
+  return categoryIndex + "-" + productIndex;
+}
+
+function toggleFavourite(categoryIndex, productIndex) {
+  const id = productId(categoryIndex, productIndex);
+  let favourites = getFavourites();
+
+  if (favourites.includes(id)) {
+    favourites = favourites.filter(item => item !== id);
+  } else {
+    favourites.push(id);
+  }
+
+  saveFavourites(favourites);
+  renderCatalog();
+}
+
+function renderCatalog() {
+  const favourites = getFavourites();
+  const catalog = document.getElementById("catalog");
+
+  document.getElementById("favouriteCount").textContent =
+    favourites.length + (favourites.length === 1 ? " favourite saved" : " favourites saved");
+
+  catalog.innerHTML = categories.map((category, categoryIndex) => `
+    <section class="category-section">
+      <h2 class="category-title">${category.name}</h2>
+
+      <div class="product-grid">
+        ${category.products.map((product, productIndex) => {
+          const id = productId(categoryIndex, productIndex);
+          const isFavourite = favourites.includes(id);
+
+          return `
+            <article class="product-card">
+              <button
+                class="favourite-button ${isFavourite ? "favourited" : ""}"
+                onclick="toggleFavourite(${categoryIndex}, ${productIndex})"
+                aria-label="${isFavourite ? "Remove from" : "Add to"} favourites">
+                ${isFavourite ? "♥" : "♡"}
+              </button>
+
+              <div class="product-image-wrap">
+                <img
+                  class="product-image"
+                  src="${imagePath(product.image)}"
+                  alt="${product.name}">
+              </div>
+
+              <h3 class="product-name">${product.name}</h3>
+              <p class="product-price">₹${product.price}</p>
+
+              <p class="favourite-label">
+                ${isFavourite ? "✓ Added to your favourites" : ""}
+              </p>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `).join("");
+}
+
+renderCatalog();
+</script>
+
+</body>
+</html>
