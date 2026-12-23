@@ -1,830 +1,267 @@
-x
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Doodle & Daydream | Little Things, Big Daydreams</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Purple+Purse&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --cream:#FFFAF0;
-  --butter:#FFF0BD;
-  --lavender:#AAA2CF;
-  --blue:#B9CCE0;
-  --pink:#EACBD4;
-  --ink:#514B55;
-  --muted:#948B91;
-  --green:#829B7C;
-}
-
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
-body { background:var(--cream); color:var(--ink); font-family:"DM Sans",sans-serif; overflow-x:hidden; }
-img { display:block; max-width:100%; }
-a { text-decoration:none; color:inherit; }
-button { font:inherit; cursor:pointer; }
-.container { width:min(1280px,100%); margin:auto; padding:0 48px; }
-.display { font-family:"Bitcount Single",sans-serif; font-weight:500; letter-spacing:-.045em; }
-.hand { font-family:"Purple Purse",cursive; }
-.label { font-size:10px; font-weight:800; letter-spacing:.17em; text-transform:uppercase; color:var(--muted); }
-.title { font-size:clamp(38px,5vw,66px); line-height:1.05; }
-.button { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 22px; border-radius:50px; font-size:11px; font-weight:800; transition:.2s; }
-.button:hover { transform:translateY(-3px); }
-.button-dark { background:var(--ink); color:var(--cream); }
-.button-light { background:var(--cream); border:1px solid #514b5525; }
-
-.utility { background:var(--butter); padding:9px 15px; text-align:center; font-size:10px; font-weight:800; letter-spacing:.1em; }
-
-header { position:relative; z-index:20; background:var(--cream); border-bottom:1px solid #514b5515; }
-.navbar { min-height:92px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px; }
-.nav-links { display:flex; align-items:center; gap:8px; }
-.nav-links.right { justify-content:flex-end; }
-.nav-links a { border:1px solid #514b5525; padding:10px 14px; border-radius:30px; font-size:10px; font-weight:700; white-space:nowrap; }
-.nav-links a:hover { background:var(--butter); }
-.logo { font-family:"Bitcount Single",sans-serif; font-size:clamp(24px,3vw,34px); font-weight:600; text-align:center; line-height:.95; white-space:nowrap; }
-.logo span { display:block; font-family:"Purple Purse",cursive; font-size:17px; font-weight:400; margin-top:6px; }
-.basket-button { border:0; border-radius:30px; padding:11px 16px; background:var(--ink); color:white; font-size:11px; font-weight:700; }
-.count { display:inline-grid; place-items:center; width:19px; height:19px; border-radius:50%; background:var(--butter); color:var(--ink); margin-left:6px; }
-.menu-button { display:none; border:1px solid #514b5530; background:transparent; padding:10px; border-radius:50%; }
-.mobile-menu { display:none; padding:0 22px 18px; }
-.mobile-menu a { display:block; background:white; border-radius:14px; padding:13px; margin-top:8px; font-size:12px; font-weight:700; }
-
-.hero { padding:65px 0 75px; }
-.hero-grid { display:grid; grid-template-columns:.95fr 1.05fr; gap:65px; align-items:center; }
-.hero-copy { position:relative; z-index:2; }
-.hero-kicker { font-size:10px; letter-spacing:.15em; font-weight:800; margin-bottom:22px; }
-.hero h1 { font-size:clamp(52px,7vw,88px); line-height:.96; }
-.hero h1 span { color:#8D83B7; }
-.hero-subtitle { font-size:32px; color:#A47F91; margin-top:18px; }
-.hero-copy p.description { max-width:390px; margin-top:17px; font-size:13px; line-height:1.9; color:var(--muted); }
-.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:27px; }
-.hero-art { position:relative; min-height:460px; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:14px; padding:25px; background:var(--pink); border-radius:45% 45% 30px 30px; }
-.hero-photo { height:340px; overflow:hidden; border-radius:45% 45% 18px 18px; background:var(--blue); }
-.hero-photo img { width:100%; height:100%; object-fit:contain; }
-.hero-photo.second { height:290px; margin-top:55px; border-radius:18px 18px 45% 45%; background:var(--butter); }
-.cutout { position:absolute; z-index:3; object-fit:contain; pointer-events:none; }
-.hero-heart { width:95px; top:-20px; left:43%; transform:rotate(12deg); }
-.hero-star { width:68px; bottom:10px; left:-20px; transform:rotate(-12deg); }
-.hero-clip { width:75px; top:50px; right:-20px; transform:rotate(18deg); }
-.hero-sticker { position:absolute; right:0; bottom:25px; width:100px; height:100px; display:grid; place-items:center; border-radius:50%; background:var(--butter); text-align:center; transform:rotate(9deg); }
-.hero-sticker span { font-size:20px; line-height:.95; }
-
-.marquee { overflow:hidden; background:var(--lavender); color:var(--cream); padding:15px 0; }
-.marquee-track { display:flex; width:max-content; animation:scroll 32s linear infinite; }
-.marquee-group { display:flex; align-items:center; gap:35px; padding-right:35px; white-space:nowrap; }
-.marquee-group span { font-family:"Purple Purse",cursive; font-size:24px; }
-.marquee-group img { width:24px; height:24px; object-fit:contain; }
-@keyframes scroll { to { transform:translateX(-50%); } }
-
-.intro { position:relative; overflow:hidden; padding:105px 0; background:var(--butter); text-align:center; }
-.intro-inner { position:relative; z-index:2; max-width:780px; margin:auto; }
-.intro h2 { font-size:clamp(38px,5vw,65px); line-height:1.13; }
-.intro h2 span { background:var(--pink); padding:0 7px; }
-.intro p.copy { max-width:550px; margin:22px auto; font-size:13px; line-height:1.9; color:var(--muted); }
-.intro-flower { width:105px; left:7%; top:20%; transform:rotate(-12deg); }
-.intro-tape { width:125px; right:7%; bottom:10%; transform:rotate(20deg); }
-
-.featured { padding:95px 0 105px; }
-.section-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:35px; }
-.heading-decoration { display:flex; align-items:center; gap:13px; }
-.heading-decoration img { width:44px; height:44px; object-fit:contain; }
-.products { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px; align-items:stretch; }
-.product { display:flex; flex-direction:column; height:100%; min-width:0; }
-.product-image { position:relative; aspect-ratio:4/5; overflow:hidden; border-radius:18px; background:var(--blue); }
-.product:nth-child(2) .product-image { background:var(--butter); }
-.product:nth-child(3) .product-image { background:var(--pink); }
-.product:nth-child(4) .product-image { background:#D8D4E9; }
-.product:nth-child(5) .product-image { background:#DCE5D7; }
-.product-image img { width:100%; height:100%; object-fit:contain; padding:12px; transition:.3s; }
-.product:hover .product-image img { transform:scale(1.06) rotate(-2deg); }
-.product-info { display:flex; flex:1; flex-direction:column; justify-content:space-between; padding-top:14px; gap:15px; }
-.product-name { font-size:12px; font-weight:800; line-height:1.5; }
-.product-price { color:var(--muted); font-size:12px; margin-top:4px; }
-.quick-add { width:100%; padding:11px; border:1px solid #514b5540; border-radius:30px; background:transparent; font-size:10px; font-weight:800; }
-.quick-add:hover { background:var(--ink); color:white; }
-
-.kit { padding:90px 0; background:var(--blue); }
-.kit-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:75px; }
-.kit-image { position:relative; background:var(--cream); min-height:370px; border-radius:30px; display:grid; place-items:center; overflow:hidden; }
-.kit-image img { position:absolute; width:100px; height:100px; object-fit:contain; }
-.kit-image img:nth-child(1) { width:150px; left:8%; top:8%; transform:rotate(-15deg); }
-.kit-image img:nth-child(2) { width:110px; right:8%; top:10%; transform:rotate(15deg); }
-.kit-image img:nth-child(3) { width:90px; left:15%; bottom:8%; transform:rotate(12deg); }
-.kit-image img:nth-child(4) { width:125px; right:12%; bottom:5%; transform:rotate(-15deg); }
-.kit-image img:nth-child(5) { width:110px; top:37%; left:38%; transform:rotate(8deg); }
-.kit-copy .hand { font-size:31px; color:#8D7183; margin-top:15px; }
-.kit-copy p.description { color:#6F7680; font-size:13px; line-height:1.9; margin-top:18px; }
-.steps { display:grid; gap:15px; margin-top:25px; }
-.step { display:flex; align-items:center; gap:14px; font-size:12px; font-weight:800; }
-.step b { width:37px; height:37px; display:grid; place-items:center; border-radius:50%; background:var(--cream); font-family:"Purple Purse"; font-size:22px; }
-
-.planner { padding:100px 0; }
-.planner-panel { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:40px; background:#E8E4F2; border-radius:32px; padding:55px; }
-.planner-panel .hand { font-size:30px; color:#8D7183; margin-top:15px; }
-.planner-panel p.description { color:#77717C; font-size:13px; line-height:1.9; margin-top:17px; }
-.planner-preview { min-height:300px; position:relative; overflow:hidden; border:9px solid white; border-radius:20px; background:#E6D6C9; }
-.planner-preview img { position:absolute; width:35%; height:70%; object-fit:contain; }
-.planner-preview img:nth-child(1) { left:5%; top:10%; transform:rotate(-12deg); }
-.planner-preview img:nth-child(2) { left:34%; top:15%; transform:rotate(8deg); }
-.planner-preview img:nth-child(3) { right:4%; top:9%; transform:rotate(12deg); }
-.planner-preview img:nth-child(4) { left:33%; bottom:-18%; transform:rotate(-7deg); }
-
-.how { padding:90px 0; background:var(--butter); }
-.how-heading { max-width:650px; margin:0 auto 40px; text-align:center; }
-.how-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.how-card { background:var(--cream); border-radius:28px; padding:28px; box-shadow:0 10px 25px #514b550c; }
-.how-icon { width:48px; height:48px; border-radius:15px; display:grid; place-items:center; margin-bottom:22px; background:var(--pink); }
-.how-card:nth-child(2) .how-icon { background:var(--blue); }
-.how-card:nth-child(3) .how-icon { background:#DCE5D7; }
-.how-card h3 { font-family:"Purple Purse"; font-size:26px; }
-.how-card p { color:var(--muted); font-size:12px; line-height:1.8; margin-top:10px; }
-
-.story { padding:100px 0; }
-.story-grid { display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:center; }
-.story-collage { position:relative; min-height:430px; margin:15px; }
-.polaroid { position:absolute; width:57%; padding:12px 12px 42px; background:white; box-shadow:0 12px 30px #514b5520; }
-.polaroid img { width:100%; aspect-ratio:1/1; object-fit:contain; background:var(--butter); }
-.polaroid.one { left:0; top:5%; transform:rotate(-7deg); }
-.polaroid.two { right:0; bottom:3%; transform:rotate(6deg); }
-.polaroid p { position:absolute; bottom:10px; left:0; right:0; text-align:center; font-family:"Purple Purse"; font-size:19px; }
-.story-cutout { position:absolute; width:85px; right:4%; top:0; transform:rotate(12deg); }
-.story-copy p.description { color:var(--muted); font-size:13px; line-height:2; margin-top:18px; }
-.story-copy .hand { color:#A47F91; font-size:30px; margin-top:12px; }
-
-.final-cta { padding:75px 0; background:var(--pink); text-align:center; }
-.final-cta h2 { font-size:clamp(38px,5vw,62px); line-height:1.05; }
-.final-cta p { max-width:470px; margin:18px auto 25px; font-size:13px; line-height:1.8; color:#796D76; }
-
-footer { background:var(--ink); color:var(--cream); padding:60px 0 25px; }
-.footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; }
-.footer-brand p { max-width:250px; color:#ffffffa6; font-size:11px; line-height:1.9; margin-top:15px; }
-.footer-column h4 { color:var(--butter); font-size:10px; letter-spacing:.12em; margin-bottom:17px; }
-.footer-column a { display:block; color:#ffffffb8; font-size:11px; margin-bottom:12px; }
-.footer-column a:hover { color:var(--butter); }
-.footer-bottom { border-top:1px solid #ffffff30; padding-top:20px; display:flex; justify-content:space-between; gap:15px; color:#ffffff8c; font-size:10px; }
-
-.overlay { position:fixed; inset:0; z-index:80; background:#29242b66; opacity:0; visibility:hidden; transition:.25s; }
-.overlay.open { opacity:1; visibility:visible; }
-.drawer { position:fixed; z-index:90; top:0; right:0; width:min(440px,100%); height:100dvh; background:var(--cream); display:flex; flex-direction:column; transform:translateX(105%); transition:.3s; }
-.drawer.open { transform:translateX(0); }
-.drawer-head { display:flex; justify-content:space-between; align-items:center; padding:23px; border-bottom:1px solid #514b5520; }
-.drawer-head h2 { font-family:"Bitcount Single"; font-size:27px; }
-.drawer-head button { border:1px solid #514b5530; background:none; border-radius:50%; width:38px; height:38px; font-size:20px; }
-.drawer-items { flex:1; overflow:auto; padding:20px 23px; }
-.empty { text-align:center; padding:90px 10px; }
-.empty h3 { font-family:"Purple Purse"; font-size:27px; }
-.empty p { color:var(--muted); font-size:12px; margin-top:8px; }
-.cart-line { display:grid; grid-template-columns:70px 1fr auto; gap:12px; padding:13px 0; border-bottom:1px solid #514b551a; }
-.cart-line img { width:70px; height:78px; object-fit:contain; border-radius:10px; background:var(--blue); }
-.cart-name { font-size:12px; font-weight:800; }
-.cart-price { font-size:11px; color:var(--muted); margin-top:5px; }
-.quantity { display:flex; align-items:center; gap:12px; border:1px solid #514b5530; width:max-content; padding:5px 9px; border-radius:30px; margin-top:10px; }
-.quantity button { border:0; background:none; }
-.remove { border:0; background:none; color:var(--muted); text-decoration:underline; font-size:10px; }
-.cart-line-end { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end; font-size:11px; }
-.drawer-foot { padding:22px; background:white; border-top:1px solid #514b5520; }
-.subtotal { display:flex; justify-content:space-between; font-weight:800; font-size:13px; margin-bottom:15px; }
-.checkout { display:block; background:var(--ink); color:white; text-align:center; padding:15px; border-radius:30px; font-size:11px; font-weight:800; }
-.toast { position:fixed; z-index:100; bottom:22px; right:22px; background:var(--ink); color:white; padding:14px 20px; border-radius:30px; font-size:11px; opacity:0; transform:translateY(12px); pointer-events:none; transition:.25s; }
-.toast.show { opacity:1; transform:translateY(0); }
-
-@media(max-width:1050px) {
-  .nav-links a { padding:9px 10px; font-size:9px; }
-  .products { grid-template-columns:repeat(3,1fr); }
-}
-@media(max-width:767px) {
-  .container { padding:0 22px; }
-  .navbar { min-height:75px; grid-template-columns:42px 1fr auto; gap:10px; }
-  .menu-button { display:block; }
-  .nav-links { display:none; }
-  .logo { font-size:24px; }
-  .logo span { font-size:14px; }
-  .basket-button { padding:10px 12px; }
-  .basket-label { display:none; }
-  .mobile-menu.open { display:block; }
-  .hero { padding:38px 0 50px; }
-  .hero-grid,.kit-grid,.planner-panel,.story-grid { grid-template-columns:1fr; gap:35px; }
-  .hero h1 { font-size:clamp(53px,13vw,75px); }
-  .hero-art { min-height:350px; padding:18px; }
-  .hero-photo { height:275px; }
-  .hero-photo.second { height:235px; }
-  .hero-heart { width:70px; }
-  .hero-clip { width:55px; }
-  .intro { padding:75px 0; }
-  .intro-flower { width:65px; left:-12px; top:8%; }
-  .intro-tape { width:75px; right:-10px; bottom:5%; }
-  .featured,.planner,.story { padding:70px 0; }
-  .section-heading { align-items:flex-start; flex-direction:column; }
-  .products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px 14px; }
-  .kit { padding:70px 0; }
-  .kit-image { min-height:290px; }
-  .planner-panel { padding:25px; }
-  .planner-preview { min-height:240px; }
-  .how { padding:70px 0; }
-  .how-grid { grid-template-columns:1fr; }
-  .story-collage { min-height:350px; }
-  .footer-grid { grid-template-columns:1fr 1fr; gap:32px 20px; }
-  .footer-brand { grid-column:1/-1; }
-  .footer-bottom { flex-direction:column; }
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after { animation-duration:.01ms!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
-}
-
-/* ===== SCRAPBOOK ART DIRECTION ===== */
-.container { width:min(1280px,100%); margin:0 auto; padding:0 48px; }
-.cutout, .tape, .letter-cutout { pointer-events:none; user-select:none; }
-/* A paper-folding opening made from the supplied animation asset. */
-.paper-opening { position:fixed; inset:0; z-index:200; display:grid; place-items:center; background:var(--cream); overflow:hidden; animation:opening-away .8s ease 2.65s forwards; }
-.paper-opening::before { content:""; position:absolute; inset:18px; border:1px dashed #b8a9a0; border-radius:18px; opacity:.5; }
-.paper-opening img { width:min(560px,82vw); height:auto; object-fit:contain; animation:paper-pop 2.65s ease both; }
-.paper-opening p { position:absolute; bottom:12%; font-family:"Purple Purse",cursive; font-size:clamp(23px,4vw,36px); color:#987d8c; transform:rotate(-3deg); }
-.paper-opening button { position:absolute; right:24px; top:22px; border:1px solid #514b5540; border-radius:30px; background:#fffaf0; color:var(--ink); padding:9px 14px; font-size:11px; font-weight:700; }
-@keyframes paper-pop { 0%{transform:scale(.72) rotate(-9deg);opacity:0} 18%{opacity:1} 78%{transform:scale(1.04) rotate(4deg);opacity:1} 100%{transform:scale(1.12) rotate(0);opacity:0} }
-@keyframes opening-away { to{opacity:0;visibility:hidden;pointer-events:none} }
-/* Make the page feel like one open scrapbook, not a corporate split-layout template. */
-.hero { padding:62px 0 78px; }
-.hero-grid,.kit-grid,.planner-panel,.story-grid { display:flex; flex-direction:column; align-items:center; text-align:center; gap:34px; }
-.hero-copy { width:100%; display:flex; flex-direction:column; align-items:center; }
-.hero-copy p.description { max-width:540px; }
-.hero-art { width:min(820px,100%); min-height:440px; grid-template-columns:1fr 1fr; padding:28px 12%; border-radius:34px; transform:rotate(-1deg); box-shadow:0 18px 0 #eacbd455; }
-.hero-photo { height:315px; border:8px solid var(--cream); box-shadow:0 8px 18px #514b5520; transform:rotate(-3deg); }
-.hero-photo.second { height:285px; margin-top:42px; transform:rotate(3deg); }
-.hero-sticker { right:3%; bottom:18px; z-index:5; box-shadow:0 5px 0 #514b5510; }
-.hero-heart { width:82px; top:-25px; left:24%; }
-.hero-clip { width:72px; top:25px; right:8%; }
-.hero-star { width:65px; left:5%; bottom:5px; }
-.tape { position:absolute; z-index:6; width:125px; height:auto; object-fit:contain; opacity:.94; filter:drop-shadow(0 3px 3px #514b5520); }
-.tape-hero { top:-17px; right:34%; transform:rotate(-8deg); }
-.tape-intro { top:25px; left:50%; transform:translateX(-50%) rotate(3deg); }
-.tape-product { top:-10px; left:50%; transform:translateX(-50%) rotate(-5deg); width:105px; }
-.tape-story { top:3%; left:26%; transform:rotate(-9deg); }
-.intro { padding:110px 0 105px; background:var(--butter); }
-.intro-inner { max-width:850px; }
-.intro-flower { width:92px; left:8%; top:12%; }
-.intro-tape { width:120px; right:8%; bottom:8%; }
-.featured { padding:90px 0 105px; }
-.section-heading { align-items:center; }
-.heading-decoration { position:relative; }
-.heading-decoration img { width:48px; }
-.products { gap:24px; }
-.product { position:relative; padding:0 0 14px; }
-.product-image { border:7px solid #fff; box-shadow:0 8px 20px #514b5510; }
-.product-info { text-align:left; }
-.quick-add { background:#fffaf0; }
-.kit { padding:95px 0; }
-.kit-image { width:min(780px,100%); min-height:340px; border:10px solid white; box-shadow:0 12px 25px #514b5515; background-color:#fffaf0; background-image:radial-gradient(#aaa2cf55 1px,transparent 1px); background-size:18px 18px; }
-.kit-copy { max-width:700px; }
-.steps { width:min(470px,100%); margin:26px auto 0; text-align:left; }
-.planner { padding:90px 0; }
-.planner-panel { width:100%; padding:45px 30px; }
-.planner-panel > div:first-child { max-width:650px; }
-.planner-preview { width:min(720px,100%); min-height:320px; box-shadow:0 10px 24px #514b5515; }
-.how-grid { gap:24px; }
-.how-card { border:1px solid #514b5515; transform:rotate(-1deg); }
-.how-card:nth-child(2) { transform:rotate(1deg); }
-.how-card:nth-child(3) { transform:rotate(-.5deg); }
-.story-grid { gap:45px; }
-.story-collage { width:min(680px,100%); min-height:440px; }
-.story-copy { max-width:700px; }
-.final-cta { position:relative; overflow:hidden; }
-.final-cta::before,.final-cta::after { content:""; position:absolute; width:145px; height:32px; background:#fffaf0aa; top:20px; transform:rotate(-9deg); }
-.final-cta::before { left:8%; } .final-cta::after { right:8%; transform:rotate(8deg); }
-/* Section entrances and gentle scrapbook motion. */
-.js-enabled .reveal { opacity:0; transform:translateY(28px) rotate(-.6deg); transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.2,1); }
-.js-enabled .reveal.is-visible { opacity:1; transform:translateY(0) rotate(0); }
-.hero-copy > * { animation:note-drop .65s both; }
-.hero-copy > *:nth-child(2) { animation-delay:.12s; }
-.hero-copy > *:nth-child(3) { animation-delay:.22s; }
-.hero-copy > *:nth-child(4) { animation-delay:.32s; }
-.hero-copy > *:nth-child(5) { animation-delay:.42s; }
-@keyframes note-drop { from{opacity:0;transform:translateY(18px) rotate(-2deg)} to{opacity:1;transform:translateY(0) rotate(0)} }
-.marquee-track:hover { animation-play-state:paused; }
-.marquee-group img { filter:drop-shadow(0 2px 2px #514b5520); }
-@media(max-width:767px) {
- .container { padding:0 22px; }
- .hero { padding:42px 0 58px; }
- .hero-art { min-height:300px; padding:18px 7%; gap:9px; border-radius:28px; }
- .hero-photo { height:235px; border-width:5px; }
- .hero-photo.second { height:210px; margin-top:30px; }
- .hero-sticker { width:82px; height:82px; right:0; bottom:8px; }
- .hero-sticker span { font-size:16px; }
- .hero-heart { width:58px; left:22%; }
- .hero-clip { width:48px; right:4%; }
- .hero-star { width:48px; left:0; }
- .tape { width:88px; }
- .tape-hero { right:31%; }
- .tape-intro { width:90px; }
- .products { grid-template-columns:repeat(2,minmax(0,1fr)); }
- .kit-image { min-height:280px; }
- .planner-panel { padding:28px 18px; }
- .planner-preview { min-height:230px; }
- .story-collage { min-height:340px; }
- .final-cta::before,.final-cta::after { width:75px; height:22px; }
- .mobile-basket { display:inline-block!important; }
- .navbar { grid-template-columns:42px 1fr auto; }
-}
-@media(prefers-reduced-motion:reduce) {
- .paper-opening { display:none!important; }
- .reveal,.hero-copy > * { opacity:1!important; transform:none!important; animation:none!important; transition:none!important; }
-}
-
-
-
-/* ===== ICON + SCRAPBOOK ASSET FINISHING ===== */
-.menu-button svg,
-.basket-button svg,
-.how-icon svg,
-.drawer-head button svg,
-.empty-bag-icon {
-  width:20px;
-  height:20px;
-  display:block;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.5;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  vector-effect:non-scaling-stroke;
-}
-.menu-button {
-  display:grid;
-  place-items:center;
-}
-.basket-button {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-}
-.how-icon svg {
-  width:25px;
-  height:25px;
-}
-.drawer-head button {
-  display:grid;
-  place-items:center;
-}
-.drawer-head button svg {
-  width:17px;
-  height:17px;
-}
-.empty-bag-icon {
-  width:42px;
-  height:42px;
-  margin:0 auto 16px;
-  color:var(--lavender);
-}
-.how-icon {
-  display:grid;
-  place-items:center;
-}
-.how-icon svg { stroke-width:1.5; }
-
-/* Decorative pieces are attached to the artwork they belong to. */
-.hero-art { isolation:isolate; }
-.hero-heart { top:-15px; left:24%; }
-.hero-clip { top:34px; right:7%; }
-.hero-star { bottom:8px; left:5%; }
-.tape-hero { top:-12px; right:34%; }
-.intro { isolation:isolate; }
-.intro-flower { left:8%; top:13%; }
-.intro-tape { right:8%; bottom:8%; }
-.product { isolation:isolate; }
-.tape-product { top:-7px; left:50%; width:92px; }
-.story { isolation:isolate; }
-.tape-story { top:3%; left:26%; }
-.story-cutout { right:4%; top:0; }
-.marquee-group img { flex:0 0 24px; }
-@media(max-width:767px) {
-  .hero-heart { top:-10px; left:22%; }
-  .hero-clip { top:20px; right:4%; }
-  .hero-star { bottom:5px; left:0; }
-  .tape-hero { top:-9px; right:31%; }
-  .intro-flower { left:0; top:8%; }
-  .intro-tape { right:0; bottom:5%; }
-  .tape-story { left:20%; top:2%; }
-  .story-cutout { right:1%; top:0; width:62px; }
-}
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Purple+Purse&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<div class="paper-opening" id="paperOpening" aria-label="A little paper magic">
+<div class="opening" id="opening">
   <img src="animations/paper-ball-transparent.webp" alt="A sheet of paper crumpling and unfolding">
-  <p>making a little room for daydreams...</p>
-  <button type="button" id="skipOpening">Skip intro</button>
+  <p class="hand">making a little room for daydreams...</p>
+  <button type="button" id="skip">Skip intro</button>
 </div>
 <div class="utility">A LITTLE STATIONERY, A LOT OF HAPPY THINGS ✳ FREE SHIPPING ABOVE ₹999</div>
 
 <header>
   <div class="container navbar">
-    <button class="menu-button" id="menuButton" aria-label="Toggle menu">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-
-    <nav class="nav-links">
-      <a href="index.html">Our Story</a>
-      <a href="explore.html">Explore Products</a>
-    </nav>
-
+    <button class="menu" id="menu" aria-label="Toggle menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav><a href="index.html#our-story">Our Story</a><a href="explore.html">Explore Products</a></nav>
     <a class="logo" href="index.html">Doodle & Daydream<span>little things, big daydreams</span></a>
-
-    <nav class="nav-links right">
-      <a href="customize.html">Build Your Kit</a>
-      <a href="desk-planner.html">Digital Desk Planner</a>
-      <button class="basket-button" data-open-basket>My Basket <span class="count" data-count>0</span></button>
-    </nav>
-
-    <button class="basket-button mobile-basket" data-open-basket style="display:none">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17l-1.4 12h-14.2zM8 8.5l4-5 4 5"/></svg>
-      <span class="count" data-count>0</span>
-    </button>
+    <nav class="right"><a href="customize.html">Build Your Kit</a><a href="desk-planner.html">Digital Desk Planner</a><button class="basket" data-open>My Basket <span class="count">0</span></button></nav>
+    <button class="basket mobile-basket" data-open aria-label="My basket">♡ <span class="count">0</span></button>
   </div>
-
-  <nav class="mobile-menu" id="mobileMenu">
-    <a href="index.html">Our Story</a>
-    <a href="explore.html">Explore Products</a>
-    <a href="customize.html">Build Your Kit</a>
-    <a href="desk-planner.html">Digital Desk Planner</a>
-  </nav>
+  <nav class="mobile-menu" id="mobileMenu"><a href="index.html#our-story">Our Story</a><a href="explore.html">Explore Products</a><a href="customize.html">Build Your Kit</a><a href="desk-planner.html">Digital Desk Planner</a></nav>
 </header>
 
 <main>
 <section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <div class="hero-kicker">✳ YOUR HAPPY LITTLE STATIONERY CORNER</div>
-      <h1 class="display">Make room<br>for little<br><span>daydreams.</span></h1>
-      <div class="hand hero-subtitle">For the notes, doodles & everything in between.</div>
-      <p class="description">Colourful little companions for your everyday ideas. Find your favourites, mix your mood, and make your desk feel a little more like you.</p>
-      <div class="hero-actions">
-        <a class="button button-dark" href="explore.html">Explore the collection ↗</a>
-        <a class="button button-light" href="customize.html">Build your own kit</a>
-      </div>
-    </div>
-
+  <div class="container">
+    <p class="label">✳ Your happy little stationery corner</p>
+    <h1 class="display">Make room<br>for little<br><span>daydreams.</span></h1>
+    <p class="hand">For the notes, doodles & everything in between.</p>
+    <p class="narrow">Colourful little companions for your everyday ideas. Find your favourites, mix your mood, and make your desk feel a little more like you.</p>
+    <div class="actions"><a class="button dark" href="explore.html">Explore the collection ↗</a><a class="button light" href="customize.html">Build your own kit</a></div>
     <div class="hero-art">
-      <img class="tape tape-hero" src="pastel-washi-tape/tape-01.png" alt="">
-      <div class="hero-photo"><img src="images/pouch 2.png" alt="Cloud blue pouch"></div>
-      <div class="hero-photo second"><img src="images/book 1.png" alt="Pink notebook"></div>
-      <img class="cutout hero-heart" src="stationery/scrapbook-object-01.png" alt="">
-      <img class="cutout hero-clip" src="stationery/scrapbook-object-11.png" alt="">
-      <img class="cutout hero-star" src="stationery/scrapbook-object-17.png" alt="">
-      <div class="hero-sticker"><span class="hand">Made for<br>your kind<br>of happy!</span></div>
+      <img class="tape" src="pastel-washi-tape/tape-01.png" alt="">
+      <div class="photo"><img src="images/pouch 2.png" alt="Cloud blue pouch"></div>
+      <div class="photo"><img src="images/book 1.png" alt="Pink notebook"></div>
+      <img class="cutout heart" src="stationery/scrapbook-object-01.png" alt="">
+      <img class="cutout clip" src="stationery/scrapbook-object-11.png" alt="">
+      <img class="cutout star" src="stationery/scrapbook-object-17.png" alt="">
+      <div class="sticker hand">Made for<br>your kind<br>of happy!</div>
     </div>
   </div>
 </section>
 
-<section class="marquee">
-  <div class="marquee-track">
-    <div class="marquee-group">
-      <span>Little things, big daydreams</span><img src="stationery/scrapbook-object-17.png" alt="">
-      <span>Make your everyday colourful</span><img src="stationery/scrapbook-object-01.png" alt="">
-      <span>A happy place for happy stationery</span><img src="stationery/scrapbook-object-15.png" alt="">
-    </div>
-    <div class="marquee-group" aria-hidden="true">
+<div class="marquee">
+  <div class="track" id="track">
+    <div class="group">
       <span>Little things, big daydreams</span><img src="stationery/scrapbook-object-17.png" alt="">
       <span>Make your everyday colourful</span><img src="stationery/scrapbook-object-01.png" alt="">
       <span>A happy place for happy stationery</span><img src="stationery/scrapbook-object-15.png" alt="">
     </div>
   </div>
-</section>
+</div>
 
-<section class="intro reveal">
-  <img class="tape tape-intro" src="pastel-washi-tape/tape-02.png" alt="">
-  <img class="cutout intro-flower" src="stationery/scrapbook-object-16.png" alt="">
-  <img class="cutout intro-tape" src="stationery/scrapbook-object-22.png" alt="">
-  <div class="container intro-inner">
+<section class="intro torn reveal">
+  <img class="tape" src="pastel-washi-tape/tape-02.png" alt="" style="top:22px">
+  <img class="cutout flower" src="stationery/scrapbook-object-16.png" alt="">
+  <img class="cutout doodle" src="stationery/scrapbook-object-22.png" alt="">
+  <div class="container">
     <p class="label">A tiny introduction</p>
-    <h2 class="display" style="margin-top:20px">We believe the little things deserve a little <span>extra joy.</span></h2>
-    <p class="copy">A favourite pen, a notebook waiting for its first page, stickers you save for just the right moment. We celebrate the small things that make ordinary days feel special.</p>
-    <a class="button button-dark" href="#our-story">A little more about us ↗</a>
+    <h2 class="display">We believe the little things deserve a little <span>extra joy.</span></h2>
+    <p class="narrow">A favourite pen, a notebook waiting for its first page, stickers you save for just the right moment. We celebrate the small things that make ordinary days feel special.</p>
+    <a class="button dark" href="#our-story">A little more about us ↗</a>
   </div>
 </section>
 
-<section class="featured" id="featured">
+<section id="featured">
   <div class="container">
-    <div class="section-heading">
-      <div>
-        <p class="label">A few things to love</p>
-        <div class="heading-decoration">
-          <h2 class="display title" style="margin-top:15px">Meet your new favourites.</h2>
-          <img src="stationery/scrapbook-object-17.png" alt="">
-        </div>
-      </div>
-      <a class="button button-light" href="explore.html">Shop all products ↗</a>
-    </div>
-
+    <p class="label">A few things to love</p>
+    <h2 class="display">Meet your new favourites.</h2>
     <div class="products">
-      <article class="product">
-        <img class="tape tape-product" src="pastel-washi-tape/tape-03.png" alt="">
-        <div class="product-image"><img src="images/pouch 2.png" alt="Cloud Blue Pouch"></div>
-        <div class="product-info"><div><h3 class="product-name">Cloud Blue Pouch</h3><p class="product-price">₹199</p></div>
-        <button class="quick-add" data-id="0-0" data-name="Cloud Blue Pouch" data-price="199" data-image="images/pouch 2.png">+ Quick Add</button></div>
-      </article>
-
-      <article class="product">
-        <div class="product-image"><img src="images/Pencil 2.png" alt="Pastel Pencil Set"></div>
-        <div class="product-info"><div><h3 class="product-name">Pastel Pencil Set</h3><p class="product-price">₹25</p></div>
-        <button class="quick-add" data-id="1-1" data-name="Pastel Pencil Set" data-price="25" data-image="images/Pencil 2.png">+ Quick Add</button></div>
-      </article>
-
-      <article class="product">
-        <div class="product-image"><img src="images/highlighter 3.png" alt="Pastel Highlighters"></div>
-        <div class="product-info"><div><h3 class="product-name">Pastel Highlighters</h3><p class="product-price">₹60</p></div>
-        <button class="quick-add" data-id="3-0" data-name="Pastel Highlighters" data-price="60" data-image="images/highlighter 3.png">+ Quick Add</button></div>
-      </article>
-
-      <article class="product">
-        <div class="product-image"><img src="images/book 1.png" alt="Pink Striped Notebook"></div>
-        <div class="product-info"><div><h3 class="product-name">Pink Striped Notebook</h3><p class="product-price">₹120</p></div>
-        <button class="quick-add" data-id="6-0" data-name="Pink Striped Notebook" data-price="120" data-image="images/book 1.png">+ Quick Add</button></div>
-      </article>
-
-      <article class="product">
-        <div class="product-image"><img src="images/pens 1.png" alt="Pastel Pen Set"></div>
-        <div class="product-info"><div><h3 class="product-name">Pastel Pen Set</h3><p class="product-price">₹75</p></div>
-        <button class="quick-add" data-id="5-1" data-name="Pastel Pen Set" data-price="75" data-image="images/pens 1.png">+ Quick Add</button></div>
-      </article>
+      <article class="product"><img src="images/pouch 2.png" alt="Cloud Blue Pouch"><h3>Cloud Blue Pouch</h3><span class="price">₹199</span><button class="quick-add" data-id="0-0" data-price="199">+ Quick Add</button></article>
+      <article class="product"><img src="images/Pencil 2.png" alt="Pastel Pencil Set"><h3>Pastel Pencil Set</h3><span class="price">₹25</span><button class="quick-add" data-id="1-1" data-price="25">+ Quick Add</button></article>
+      <article class="product"><img src="images/highlighter 3.png" alt="Pastel Highlighters"><h3>Pastel Highlighters</h3><span class="price">₹60</span><button class="quick-add" data-id="3-0" data-price="60">+ Quick Add</button></article>
+      <article class="product"><img src="images/book 1.png" alt="Pink Striped Notebook"><h3>Pink Striped Notebook</h3><span class="price">₹120</span><button class="quick-add" data-id="6-0" data-price="120">+ Quick Add</button></article>
+      <article class="product"><img src="images/pens 1.png" alt="Pastel Pen Set"><h3>Pastel Pen Set</h3><span class="price">₹75</span><button class="quick-add" data-id="5-1" data-price="75">+ Quick Add</button></article>
     </div>
+    <a class="button light" href="explore.html">Shop all products ↗</a>
   </div>
 </section>
 
-<section class="kit reveal">
-  <div class="container kit-grid">
-    <div class="kit-image">
-      <img src="stationery/scrapbook-object-07.png" alt="">
-      <img src="stationery/scrapbook-object-09.png" alt="">
-      <img src="stationery/scrapbook-object-13.png" alt="">
-      <img src="stationery/scrapbook-object-17.png" alt="">
-      <img src="stationery/scrapbook-object-19.png" alt="">
-    </div>
-    <div class="kit-copy">
-      <p class="label">Your desk, your rules</p>
-      <h2 class="display title" style="margin-top:18px">A little kit<br>of your own.</h2>
-      <p class="hand">Pick what makes you happy.</p>
-      <p class="description">Put together a collection that feels like you. Browse the little things you love, add your favourites, and build a stationery kit made for your everyday.</p>
-      <div class="steps">
-        <div class="step"><b>1</b> Discover your favourites</div>
-        <div class="step"><b>2</b> Build your own kit</div>
-        <div class="step"><b>3</b> Review your selection</div>
-      </div>
-      <a class="button button-dark" style="margin-top:28px" href="customize.html">Let's build a kit ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="planner reveal">
+<section class="kit torn reveal">
   <div class="container">
-    <div class="planner-panel">
-      <div>
-        <p class="label">A little desk daydream</p>
-        <h2 class="display title" style="margin-top:18px">Your dream<br>desk starts here.</h2>
-        <p class="hand">Arrange, play, make it yours.</p>
-        <p class="description">Move your favourite stationery around a virtual desk. Try different combinations, create your own little scene, and shop the pieces you picked.</p>
-        <a class="button button-dark" style="margin-top:25px" href="desk-planner.html">Play with your desk ↗</a>
-      </div>
-      <div class="planner-preview">
-        <img src="stationery/scrapbook-object-04.png" alt="">
-        <img src="stationery/scrapbook-object-17.png" alt="">
-        <img src="stationery/scrapbook-object-06.png" alt="">
-        <img src="stationery/scrapbook-object-22.png" alt="">
-      </div>
+    <div class="board">
+      <img src="stationery/scrapbook-object-07.png" alt=""><img src="stationery/scrapbook-object-09.png" alt=""><img src="stationery/scrapbook-object-13.png" alt=""><img src="stationery/scrapbook-object-17.png" alt=""><img src="stationery/scrapbook-object-19.png" alt="">
     </div>
+    <p class="label">Your desk, your rules</p>
+    <h2 class="display">A little kit of your own.</h2>
+    <p class="hand">Pick what makes you happy.</p>
+    <p class="narrow">Put together a collection that feels like you. Browse the little things you love, add your favourites, and build a stationery kit made for your everyday.</p>
+    <ol class="steps"><li>Discover your favourites</li><li>Build your own kit</li><li>Review your selection</li></ol><br>
+    <a class="button dark" href="customize.html">Let's build a kit ↗</a>
   </div>
 </section>
 
-<section class="how reveal">
+<section class="reveal">
   <div class="container">
-    <div class="how-heading">
-      <p class="label">Easy as one, two, three</p>
-      <h2 class="display title" style="margin-top:15px">A happy little shopping trip.</h2>
-      <p style="font-size:13px;color:var(--muted);margin-top:15px">Finding your next favourite stationery piece should be just as fun as using it.</p>
-    </div>
-    <div class="how-grid">
-      <article class="how-card"><div class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5.2-8.5 11-8.5 11s-8.5-5.8-8.5-11a4.7 4.7 0 0 1 8.5-2.7 4.7 4.7 0 0 1 8.5 2.7Z"/></svg></div><h3>Find your favourites</h3><p>Explore the collection and discover the little things that make you smile.</p></article>
-      <article class="how-card"><div class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M2.8 12h18.4M5.5 5.5l13 13m0-13-13 13"/></svg></div><h3>Make it your own</h3><p>Add your picks to your basket or create a kit with all your favourite pieces.</p></article>
-      <article class="how-card"><div class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.8"/><path d="m4 7 8 6 8-6"/></svg></div><h3>Get the happy mail</h3><p>Review your selection and head to checkout. Your next stationery obsession awaits.</p></article>
+    <div class="panel">
+      <p class="label">A little desk daydream</p>
+      <h2 class="display">Your dream desk starts here.</h2>
+      <p class="hand">Arrange, play, make it yours.</p>
+      <p class="narrow">Move your favourite stationery around a virtual desk. Try different combinations, create your own little scene, and shop the pieces you picked.</p>
+      <a class="button dark" href="desk-planner.html">Play with your desk ↗</a>
+      <div class="mat"><img src="stationery/scrapbook-object-04.png" alt=""><img src="stationery/scrapbook-object-17.png" alt=""><img src="stationery/scrapbook-object-06.png" alt=""><img src="stationery/scrapbook-object-22.png" alt=""></div>
     </div>
   </div>
 </section>
 
-<section class="story reveal" id="our-story">
-  <img class="tape tape-story" src="pastel-washi-tape/tape-04.png" alt="">
-  <div class="container story-grid">
-    <div class="story-collage">
-      <div class="polaroid one"><img src="images/pens 2.png" alt="Colourful stationery"><p>Colour outside the lines</p></div>
-      <div class="polaroid two"><img src="images/pouch 1.png" alt="Cute stationery pouch"><p>Little things we love</p></div>
-      <img class="cutout story-cutout" src="stationery/scrapbook-object-21.png" alt="">
+<section class="how torn reveal">
+  <div class="container">
+    <p class="label">Easy as one, two, three</p>
+    <h2 class="display">A happy little shopping trip.</h2>
+    <p class="narrow">Finding your next favourite stationery piece should be just as fun as using it.</p>
+    <div class="cards">
+      <article class="card"><h3>♡ Find your favourites</h3><p>Explore the collection and discover the little things that make you smile.</p></article>
+      <article class="card"><h3>✳ Make it your own</h3><p>Add your picks to your basket or create a kit with all your favourite pieces.</p></article>
+      <article class="card"><h3>✉ Get the happy mail</h3><p>Review your selection and head to checkout. Your next stationery obsession awaits.</p></article>
     </div>
-    <div class="story-copy">
+  </div>
+</section>
+
+<section class="reveal" id="our-story">
+  <div class="container">
+    <div class="collage">
+      <figure class="polaroid"><img src="images/pens 2.png" alt="Colourful stationery"><figcaption>Colour outside the lines</figcaption></figure>
+      <figure class="polaroid"><img src="images/pouch 1.png" alt="Cute stationery pouch"><figcaption>Little things we love</figcaption></figure>
+    </div>
+    <div class="journal">
       <p class="label">A note from our little corner</p>
-      <h2 class="display title" style="margin-top:18px">More than<br>just stationery.</h2>
+      <h2 class="display">More than just stationery.</h2>
       <p class="hand">It's the feeling of a fresh page.</p>
-      <p class="description">Doodle & Daydream is a little celebration of creativity, colour, and the everyday moments that deserve to be made special. We love the tiny rituals: writing a to-do list, decorating a page, finding the perfect pen, or collecting stickers just because.</p>
-      <p class="description">We want our stationery to feel like an invitation to slow down, make something, and enjoy the little things.</p>
-      <a class="button button-dark" style="margin-top:25px" href="explore.html">Find your little favourite ↗</a>
+      <p>Doodle & Daydream is a little celebration of creativity, colour, and the everyday moments that deserve to be made special. We love the tiny rituals: writing a to-do list, decorating a page, finding the perfect pen, or collecting stickers just because.</p>
+      <p>We want our stationery to feel like an invitation to slow down, make something, and enjoy the little things.</p>
+      <a class="button dark" href="explore.html">Find your little favourite ↗</a>
     </div>
   </div>
 </section>
 
-<section class="final-cta reveal">
-  <div class="container">
+<section class="final torn reveal">
+  <div class="postcard">
     <p class="label">Your next little happy thing</p>
-    <h2 class="display" style="margin-top:17px">Ready to make<br>your day a doodle?</h2>
+    <h2 class="display">Ready to make your day a doodle?</h2>
     <p>Come find the stationery pieces that make your everyday feel a little more colourful.</p>
-    <a class="button button-dark" href="explore.html">Explore all the happy things ↗</a>
+    <a class="button dark" href="explore.html">Explore all the happy things ↗</a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="logo" href="index.html">Doodle & Daydream<span>little things, big daydreams</span></a>
-        <p>A happy little corner for stationery lovers, daydreamers, list makers, doodlers, and everyone in between.</p>
-      </div>
-      <div class="footer-column"><h4>Discover</h4><a href="index.html">Our Story</a><a href="explore.html">Explore Products</a><a href="customize.html">Build Your Kit</a><a href="desk-planner.html">Digital Desk Planner</a></div>
-      <div class="footer-column"><h4>Shop</h4><a href="explore.html">Pouches</a><a href="explore.html">Pens & Pencils</a><a href="explore.html">Notebooks</a><a href="explore.html">Accessories</a></div>
-      <div class="footer-column"><h4>A little help</h4><a href="checkout.html">My Basket</a><a href="checkout.html">Checkout</a><a href="mailto:hello@doodleanddaydream.com">Get in touch</a></div>
+    <div class="foot">
+      <div><a class="logo" href="index.html">Doodle & Daydream<span>little things, big daydreams</span></a><p>A happy little corner for stationery lovers, daydreamers, list makers, doodlers, and everyone in between.</p></div>
+      <div><h4>Discover</h4><a href="index.html#our-story">Our Story</a><a href="explore.html">Explore Products</a><a href="customize.html">Build Your Kit</a><a href="desk-planner.html">Digital Desk Planner</a></div>
+      <div><h4>Shop</h4><a href="explore.html">Pouches</a><a href="explore.html">Pens & Pencils</a><a href="explore.html">Notebooks</a><a href="explore.html">Accessories</a></div>
+      <div><h4>A little help</h4><a href="checkout.html">My Basket</a><a href="checkout.html">Checkout</a><a href="mailto:hello@doodleanddaydream.com">Get in touch</a></div>
     </div>
-    <div class="footer-bottom"><span>© 2026 Doodle & Daydream. Made with a little love.</span><span>For all your little everyday daydreams ✳</span></div>
+    <p>© 2026 Doodle & Daydream. Made with a little love. For all your little everyday daydreams ✳</p>
   </div>
 </footer>
 
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Shopping basket" aria-hidden="true">
-  <div class="drawer-head"><h2>My Basket ♡</h2><button id="closeDrawer" aria-label="Close basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-  <div class="drawer-items" id="drawerItems"></div>
-  <div class="drawer-foot"><div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div><a class="checkout" href="checkout.html">Continue to checkout ↗</a></div>
+<aside class="drawer" aria-label="Shopping basket">
+  <div class="drawer-head"><h3>My Basket ♡</h3><button id="close" aria-label="Close basket">✕</button></div>
+  <div class="drawer-items" id="items"></div>
+  <div class="drawer-foot"><strong>Subtotal: <span id="subtotal">₹0</span></strong><a class="button dark" href="checkout.html">Continue to checkout ↗</a></div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-document.documentElement.classList.add("js-enabled");
-const CART_KEY = "doodleDaydreamCart";
-const drawer = document.getElementById("drawer");
-const overlay = document.getElementById("overlay");
-const drawerItems = document.getElementById("drawerItems");
-const subtotal = document.getElementById("subtotal");
-const toast = document.getElementById("toast");
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const KEY = "doodleDaydreamCart";
+const money = v => "₹" + v.toLocaleString("en-IN");
+const esc = v => String(v).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 
-function readCart() {
+function read() {
   try {
-    const data = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-    if (!Array.isArray(data)) return [];
-    return data.map(item => ({
-      id:String(item.id ?? item.productId ?? ""),
-      name:String(item.name ?? item.title ?? "Stationery item"),
-      price:Number(item.price ?? 0),
-      image:String(item.image ?? item.imageUrl ?? ""),
-      quantity:Math.max(1,Math.floor(Number(item.quantity ?? item.qty ?? 1)))
-    })).filter(item => Number.isFinite(item.price) && item.price >= 0);
+    return JSON.parse(localStorage.getItem(KEY) || "[]").map(i => ({
+      id: String(i.id ?? i.productId ?? ""),
+      name: String(i.name ?? i.title ?? "Stationery item"),
+      price: Number(i.price ?? 0),
+      image: String(i.image ?? i.imageUrl ?? ""),
+      quantity: Math.max(1, Math.floor(Number(i.quantity ?? i.qty) || 1))
+    })).filter(i => i.price >= 0);
   } catch { return []; }
 }
-let cart = readCart();
+let cart = read();
 
-function money(value) {
-  return "₹" + Number(value).toLocaleString("en-IN");
-}
-function saveCart() {
-  localStorage.setItem(CART_KEY,JSON.stringify(cart));
-  renderCart();
-}
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(()=>toast.classList.remove("show"),2300);
-}
-function openBasket() {
-  drawer.classList.add("open");
-  overlay.classList.add("open");
-  drawer.setAttribute("aria-hidden","false");
-  document.body.style.overflow="hidden";
-  renderCart();
-}
-function closeBasket() {
-  drawer.classList.remove("open");
-  overlay.classList.remove("open");
-  drawer.setAttribute("aria-hidden","true");
-  document.body.style.overflow="";
-}
-document.querySelectorAll("[data-open-basket]").forEach(button=>button.addEventListener("click",openBasket));
-document.getElementById("closeDrawer").addEventListener("click",closeBasket);
-overlay.addEventListener("click",closeBasket);
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closeBasket();});
-
-document.querySelectorAll(".quick-add").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const id=button.dataset.id;
-    const existing=cart.find(item=>item.id===id);
-    if(existing) existing.quantity++;
-    else cart.push({
-      id,
-      name:button.dataset.name,
-      price:Number(button.dataset.price),
-      image:button.dataset.image,
-      quantity:1
-    });
-    saveCart();
-    showToast(button.dataset.name+" added to your basket!");
-    openBasket();
-  });
-});
-
-function renderCart() {
-  document.querySelectorAll("[data-count]").forEach(el=>{
-    el.textContent=cart.reduce((sum,item)=>sum+item.quantity,0);
-  });
-
-  if(!cart.length) {
-    drawerItems.innerHTML='<div class="empty"><svg class="empty-bag-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 17h34l-3 26H10L7 17Z"/><path d="M16 18v-5a8 8 0 0 1 16 0v5"/></svg><h3>Your basket is taking a little nap.</h3><p>Find something lovely to put in it.</p></div>';
-    subtotal.textContent=money(0);
-    return;
-  }
-
-  drawerItems.innerHTML=cart.map((item,index)=>`
-    <div class="cart-line">
-      <img src="${escapeHTML(item.image)}" alt="">
-      <div>
-        <div class="cart-name">${escapeHTML(item.name)}</div>
-        <div class="cart-price">${money(item.price)} each</div>
-        <div class="quantity">
-          <button data-action="minus" data-index="${index}" aria-label="Decrease quantity">−</button>
-          <span>${item.quantity}</span>
-          <button data-action="plus" data-index="${index}" aria-label="Increase quantity">+</button>
-        </div>
+function render() {
+  $$(".count").forEach(el => el.textContent = cart.reduce((n, i) => n + i.quantity, 0));
+  $("#subtotal").textContent = money(cart.reduce((n, i) => n + i.price * i.quantity, 0));
+  $("#items").innerHTML = cart.length ? cart.map((i, n) => `
+    <div class="line">
+      <img src="${esc(i.image)}" alt="">
+      <div><strong>${esc(i.name)}</strong><br>${money(i.price)} each<br>
+        <button data-n="${n}" data-d="-1" aria-label="Decrease quantity">−</button>${i.quantity}<button data-n="${n}" data-d="1" aria-label="Increase quantity">+</button>
       </div>
-      <div class="cart-line-end">
-        <strong>${money(item.price*item.quantity)}</strong>
-        <button class="remove" data-action="remove" data-index="${index}">Remove</button>
-      </div>
-    </div>
-  `).join("");
-
-  subtotal.textContent=money(cart.reduce((sum,item)=>sum+item.price*item.quantity,0));
+      <div><strong>${money(i.price * i.quantity)}</strong><br><button data-n="${n}" data-d="0">Remove</button></div>
+    </div>`).join("")
+    : "<h3>Your basket is taking a little nap.</h3><p>Find something lovely to put in it.</p>";
 }
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {}
+  render();
 }
-drawerItems.addEventListener("click",event=>{
-  const button=event.target.closest("[data-action]");
-  if(!button) return;
-  const index=Number(button.dataset.index);
-  const action=button.dataset.action;
-  if(!cart[index]) return;
-  if(action==="plus") cart[index].quantity++;
-  if(action==="minus") cart[index].quantity--;
-  if(action==="remove" || cart[index].quantity<=0) cart.splice(index,1);
-  saveCart();
+const basket = open => document.body.classList.toggle("open-basket", open);
+let timer;
+
+$$("[data-open]").forEach(b => b.onclick = () => basket(true));
+$("#close").onclick = $("#overlay").onclick = () => basket(false);
+addEventListener("keydown", e => { if (e.key === "Escape") basket(false); });
+
+$$(".quick-add").forEach(b => b.onclick = () => {
+  const card = b.closest(".product");
+  const name = card.querySelector("h3").textContent;
+  const found = cart.find(i => i.id === b.dataset.id);
+  if (found) found.quantity++;
+  else cart.push({ id: b.dataset.id, name, price: Number(b.dataset.price), image: card.querySelector("img").getAttribute("src"), quantity: 1 });
+  save();
+  basket(true);
+  $("#toast").textContent = name + " added to your basket!";
+  $("#toast").classList.add("show");
+  clearTimeout(timer);
+  timer = setTimeout(() => $("#toast").classList.remove("show"), 2300);
 });
 
-const menuButton=document.getElementById("menuButton");
-const mobileMenu=document.getElementById("mobileMenu");
-menuButton.addEventListener("click",()=>{
-  mobileMenu.classList.toggle("open");
-});
-mobileMenu.querySelectorAll("a").forEach(link=>{
-  link.addEventListener("click",()=>mobileMenu.classList.remove("open"));
-});
-window.addEventListener("storage",event=>{
-  if(event.key===CART_KEY){cart=readCart();renderCart();}
-});
-renderCart();
+$("#items").onclick = e => {
+  const b = e.target.closest("[data-n]");
+  if (!b) return;
+  const n = Number(b.dataset.n), d = Number(b.dataset.d);
+  cart[n].quantity += d;
+  if (d === 0 || cart[n].quantity < 1) cart.splice(n, 1);
+  save();
+};
 
-// Paper-folding opening animation: auto-dismisses, and can be skipped.
-const paperOpening = document.getElementById("paperOpening");
-function dismissPaperOpening(){
-  if(!paperOpening) return;
-  paperOpening.style.opacity = "0";
-  paperOpening.style.pointerEvents = "none";
-  setTimeout(()=>paperOpening.remove(),850);
-}
-document.getElementById("skipOpening")?.addEventListener("click",dismissPaperOpening);
-setTimeout(dismissPaperOpening,3300);
+$("#menu").onclick = () => $("#mobileMenu").classList.toggle("open");
+$$("#mobileMenu a").forEach(a => a.onclick = () => $("#mobileMenu").classList.remove("open"));
+addEventListener("storage", e => { if (e.key === KEY) { cart = read(); render(); } });
+render();
 
-// Reveal scrapbook sections as they enter the viewport.
-const revealItems = document.querySelectorAll(".reveal");
-if("IntersectionObserver" in window){
-  const revealObserver = new IntersectionObserver((entries,observer)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){ entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
-    });
-  },{threshold:0.12});
-  revealItems.forEach(item=>revealObserver.observe(item));
-}else{
-  revealItems.forEach(item=>item.classList.add("is-visible"));
+// Intro plays once per browser session
+const opening = $("#opening");
+try {
+  if (sessionStorage.getItem("introSeen")) opening.remove();
+  sessionStorage.setItem("introSeen", "1");
+} catch {}
+$("#skip").onclick = () => opening.remove();
+setTimeout(() => opening.remove(), 3300);
+
+// Copy the marquee text for a seamless loop
+const copy = $("#track .group").cloneNode(true);
+copy.setAttribute("aria-hidden", "true");
+$("#track").append(copy);
+
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  $$(".reveal").forEach(s => seen.observe(s));
 }
 </script>
 </body>
