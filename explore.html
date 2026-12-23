@@ -1163,6 +1163,7 @@
 
     const CART_KEY = "doodleDaydreamCart";
     const FAVOURITES_KEY = "doodleDaydreamFavourites";
+    const PRODUCTS_KEY = "doodleDaydreamProducts";
     const API_URL = "/api/products";
 
     const productGrid = document.getElementById("productGrid");
@@ -1199,6 +1200,29 @@
     function getFavourites() {
       const favourites = readStorage(FAVOURITES_KEY, []);
       return Array.isArray(favourites) ? favourites : [];
+    }
+
+    function favouriteId(entry) {
+      return String(entry && typeof entry === "object"
+        ? entry.id ?? entry.productId ?? entry.product_id ?? ""
+        : entry ?? "");
+    }
+
+    function isFavouriteProduct(productId) {
+      return getFavourites().some(entry => favouriteId(entry) === String(productId));
+    }
+
+    function saveProductCache() {
+      saveStorage(PRODUCTS_KEY, allProducts);
+    }
+
+    function migrateFavouriteProducts() {
+      const favourites = getFavourites();
+      const migrated = favourites.map(entry => {
+        if (entry && typeof entry === "object") return entry;
+        return allProducts.find(product => product.id === favouriteId(entry)) || entry;
+      });
+      saveStorage(FAVOURITES_KEY, migrated);
     }
 
     /* ---------------------------------------
@@ -1285,6 +1309,8 @@
           throw new Error("No products with images were returned.");
         }
 
+        saveProductCache();
+        migrateFavouriteProducts();
         renderProducts();
 
       } catch (error) {
@@ -1311,14 +1337,10 @@
 
     function getVisibleProducts() {
       const query = searchInput.value.trim().toLowerCase();
-      const favourites = getFavourites();
-
       let products = [...allProducts];
 
       if (activeCategory === "Favourites") {
-        products = products.filter(product =>
-          favourites.includes(product.id)
-        );
+        products = products.filter(product => isFavouriteProduct(product.id));
       } else if (activeCategory !== "All") {
         products = products.filter(product =>
           product.category.toLowerCase() === activeCategory.toLowerCase()
@@ -1383,8 +1405,6 @@
 
     function renderProducts() {
       const products = getVisibleProducts();
-      const favourites = getFavourites();
-
       resultCount.textContent =
         `${products.length} little ${products.length === 1 ? "find" : "finds"}`;
 
@@ -1399,7 +1419,7 @@
       }
 
       productGrid.innerHTML = products.map(product => {
-        const isFavourite = favourites.includes(product.id);
+        const isFavourite = isFavouriteProduct(product.id);
 
         const imageURL = safeURL(product.image);
         const photographerURL = safeURL(product.photographerUrl);
@@ -1495,12 +1515,16 @@
 
     function toggleFavourite(productId) {
       let favourites = getFavourites();
+      const id = String(productId);
+      const alreadySaved = favourites.some(entry => favouriteId(entry) === id);
 
-      if (favourites.includes(productId)) {
-        favourites = favourites.filter(id => id !== productId);
+      if (alreadySaved) {
+        favourites = favourites.filter(entry => favouriteId(entry) !== id);
         showToast("Removed from your favourites ♡");
       } else {
-        favourites.push(productId);
+        const product = allProducts.find(item => String(item.id) === id);
+        if (!product) return;
+        favourites.push({ ...product });
         showToast("Saved to your little favourites ♥");
       }
 

@@ -312,6 +312,7 @@ const categories = [
 /* LOCAL STORAGE */
 
 const FAVOURITES_KEY = "doodleDaydreamFavourites";
+const PRODUCTS_KEY = "doodleDaydreamProducts";
 const CART_KEY = "doodleDaydreamCart";
 
 function getFavourites() {
@@ -319,7 +320,27 @@ function getFavourites() {
 }
 
 function getCart() {
-  return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+  try {
+    const value = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function getCachedProducts() {
+  try {
+    const value = JSON.parse(localStorage.getItem(PRODUCTS_KEY) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  })[char]);
 }
 
 function saveCart() {
@@ -341,31 +362,34 @@ function productId(categoryIndex, productIndex) {
   return categoryIndex + "-" + productIndex;
 }
 
-function getProductFromId(id) {
-  // Also accept product objects saved by an API-powered Explore page.
-  if (id && typeof id === "object") {
-    const image = id.image || id.imageUrl || id.image_url || id.thumbnail || "";
+function getProductFromId(entry) {
+  if (entry && typeof entry === "object") {
+    const image = entry.image || entry.imageUrl || entry.image_url || entry.thumbnail || "";
     return {
-      ...id,
-      id: String(id.id ?? id.productId ?? id.product_id ?? image ?? id.name ?? "api-product"),
+      ...entry,
+      id: String(entry.id ?? entry.productId ?? entry.product_id ?? image ?? entry.name ?? "api-product"),
       image,
-      price: Number(id.price ?? id.displayed_price ?? 0),
-      size: Number(id.size ?? 190),
-      category: id.category || "Your favourites"
+      price: Number(entry.price ?? entry.displayed_price ?? 0),
+      size: Number(entry.size ?? 190),
+      category: entry.category || "Your favourites"
     };
   }
-  if (typeof id !== "string") return null;
+
+  if (typeof entry !== "string") return null;
+  const id = entry;
   const [categoryIndex, productIndex] = id.split("-").map(Number);
   const category = categories[categoryIndex];
   if (category && category.products[productIndex]) {
     return { ...category.products[productIndex], id, category: category.name };
   }
-  // API-backed favourites are stored as full objects; resolve their string ID here.
-  const savedApiProduct = getFavourites().find(entry =>
-    entry && typeof entry === "object" &&
-    String(entry.id ?? entry.productId ?? entry.product_id ?? "") === id
-  );
-  return savedApiProduct ? getProductFromId(savedApiProduct) : null;
+
+  const saved = getFavourites().find(item => item && typeof item === "object" &&
+    String(item.id ?? item.productId ?? item.product_id ?? "") === id);
+  if (saved) return getProductFromId(saved);
+
+  const cached = getCachedProducts().find(item =>
+    String(item.id ?? item.productId ?? item.product_id ?? "") === id);
+  return cached ? getProductFromId(cached) : null;
 }
 
 /* CART */
@@ -415,7 +439,7 @@ function renderCatalog() {
 
   catalog.innerHTML = Object.entries(groupedProducts).map(([category, products]) => `
     <section class="category-section">
-      <h3 class="category-title">${category}</h3>
+      <h3 class="category-title">${escapeHTML(category)}</h3>
 
       ${products.map(product => {
         const added = cart.some(item => item.id === product.id);
@@ -425,15 +449,15 @@ function renderCatalog() {
             <img
               class="product-image"
               src="${imagePath(product.image)}"
-              alt="${product.name}">
+              alt="${escapeHTML(product.name)}">
 
-            <h3 class="product-name">${product.name}</h3>
+            <h3 class="product-name">${escapeHTML(product.name)}</h3>
 
             <p class="product-price">₹${product.price}</p>
 
             <button
               class="product-action ${added ? "added" : ""}"
-              onclick="toggleProduct('${product.id}')">
+              onclick="toggleProduct('${escapeHTML(product.id)}')">
               ${added ? "✓ Added · Remove" : "+ Add"}
             </button>
           </div>
@@ -489,7 +513,7 @@ function renderBasketProducts() {
         data-cart-index="${index}"
         draggable="false"
         src="${imagePath(item.image)}"
-        alt="${item.name}"
+        alt="${escapeHTML(item.name)}"
         title="${item.name}"
         style="
           left: ${pos.x}%;
@@ -594,7 +618,7 @@ function updateReceipt() {
   } else {
     basketItems.innerHTML = cart.map((item, index) => `
       <div class="receipt-row">
-        <span>${item.name}</span>
+        <span>${escapeHTML(item.name)}</span>
         <span>
           ₹${item.price}
           <button onclick="removeProduct(${index})">Remove</button>
