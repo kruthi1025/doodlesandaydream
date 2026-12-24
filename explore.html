@@ -1,4 +1,24 @@
-<div class="utility">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFAF0" />
+
+  <title>Explore Stationery | Doodle & Daydream</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=DM+Sans:wght@400;500;600;700;800&family=Purple+Purse&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="explore-fixed.css">
+</head>
+
+<body>
+
+  <div class="utility">
   A LITTLE STATIONERY, A LOT OF HAPPY THINGS ✳ FREE SHIPPING ABOVE ₹999
 </div>
 
@@ -42,3 +62,307 @@
     <a href="desk-planner.html">Digital Desk Planner</a>
   </nav>
 </header>
+
+  <header class="hero">
+    <span class="hero-doodle doodle-one">✿</span>
+    <span class="hero-doodle doodle-two">♡</span>
+    <div class="hero-sticker">made for<br>daydreams</div>
+
+    <span class="hero-label">THE LITTLE THINGS COLLECTION</span>
+
+    <h1>
+      Find your<br>
+      <span>happy place.</span>
+    </h1>
+
+    <p>
+      Pens, paper, pretty little things and everything
+      in between. Find something that makes your
+      everyday a little more lovely.
+    </p>
+  </header>
+
+  <main class="main-container">
+
+    <section>
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">A WORLD OF LITTLE THINGS</div>
+          <h2>Explore the collection</h2>
+        </div>
+        <p id="collectionSubtitle">A little something for every desk.</p>
+      </div>
+
+      <div class="categories" id="categories">
+        <button class="category-button active" data-category="All">Everything</button>
+        <button class="category-button" data-category="Pouches">Pouches</button>
+        <button class="category-button" data-category="Pencils">Pencils</button>
+        <button class="category-button" data-category="Scissors">Scissors</button>
+        <button class="category-button" data-category="Highlighters">Highlighters</button>
+        <button class="category-button" data-category="Staplers">Staplers</button>
+        <button class="category-button" data-category="Pens">Pens</button>
+        <button class="category-button" data-category="Notebooks">Notebooks</button>
+        <button class="category-button" data-category="Favourites">♡ Favourites</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input
+            class="search-input"
+            type="search"
+            id="searchInput"
+            placeholder="Search your next little obsession..."
+            aria-label="Search products"
+          >
+        </div>
+
+        <div class="toolbar-right">
+          <span class="result-count" id="resultCount">Loading collection...</span>
+
+          <select class="sort-select" id="sortSelect" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to high</option>
+            <option value="high">Price: High to low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <div class="loading-state">
+          <div class="loading-icon">✿</div>
+          <p>Gathering your stationery dreams...</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="catalogue-note">
+      <strong>A little note:</strong> This is a creative portfolio demo catalogue.
+      Product names and prices are illustrative, and all product photographs are loaded from the local images folder.
+      No real product inventory or purchases are represented here.
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+
+      <div>
+        <div class="footer-logo">Doodle & Daydream ✿</div>
+        <p class="footer-about">
+          A happy little corner for stationery lovers,
+          list makers, doodlers and everyday daydreamers.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>EXPLORE</h4>
+        <a href="index.html">Home</a>
+        <a href="explore.html">Shop everything</a>
+        <a href="customize.html">Customize</a>
+        <a href="desk-planner.html">Desk Planner</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>THE LITTLE DETAILS</h4>
+        <a href="explore.html">Our collection</a>
+        <a href="index.html#about">About us</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Doodle & Daydream. Made with a little imagination.</span>
+      <span>For the love of little things ♡</span>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping basket">
+    <div class="drawer-header">
+      <h2>Your little basket ♡</h2>
+      <button class="close-drawer" id="closeCart" aria-label="Close basket">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="drawer-footer">
+      <div class="subtotal">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+
+      <a href="checkout.html" class="checkout-link">Continue to checkout →</a>
+
+      <p class="cart-disclaimer">
+        Portfolio demo only. Items and prices are illustrative.
+      </p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+const CART_KEY = "doodleDaydreamCart";
+const FAVOURITES_KEY = "doodleDaydreamFavourites";
+const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+const resultCount = document.getElementById("resultCount");
+let allProducts = [];
+let activeCategory = "All";
+let toastTimer;
+
+const LOCAL_PRODUCTS = [
+  { id:"0-0", name:"Cloud Blue Pouch", category:"Pouches", price:199, image:"pouch 2.png", description:"A soft little home for your everyday essentials." },
+  { id:"0-1", name:"Cute Sticker Pouch", category:"Pouches", price:199, image:"pouch 1.png", description:"A cheerful pouch for all your little things." },
+  { id:"0-2", name:"Butterfly Blue Pouch", category:"Pouches", price:199, image:"pouch 3.png", description:"A pretty pastel pouch for your stationery." },
+  { id:"1-0", name:"Pencil Set 01", category:"Pencils", price:25, image:"Pencil 1.png", description:"Everyday pencils for notes, sketches and ideas." },
+  { id:"1-1", name:"Pastel Pencil Set", category:"Pencils", price:25, image:"Pencil 2.png", description:"A pastel set for your creative desk." },
+  { id:"1-2", name:"Pink Pencil Set", category:"Pencils", price:30, image:"Pencil 3.png", description:"A sweet pink set for little ideas." },
+  { id:"2-0", name:"Mint Scissors", category:"Scissors", price:45, image:"sc 1.png", description:"A handy pair for your desk essentials." },
+  { id:"2-1", name:"Lavender Scissors", category:"Scissors", price:45, image:"sc 2.png", description:"A pretty pastel finishing touch." },
+  { id:"3-0", name:"Pastel Highlighters", category:"Highlighters", price:60, image:"highlighter 3.png", description:"Highlight your notes in soft pastel shades." },
+  { id:"3-1", name:"Colour Highlighters", category:"Highlighters", price:60, image:"highlighter1.png", description:"A colourful set for organised notes." },
+  { id:"3-2", name:"Mini Highlighters", category:"Highlighters", price:50, image:"highlighter 2.png", description:"Tiny highlighters with plenty of personality." },
+  { id:"4-0", name:"Pink Mini Stapler", category:"Staplers", price:65, image:"stapler .1.png", description:"A compact desk helper in pretty pink." },
+  { id:"4-1", name:"Blue Mini Stapler", category:"Staplers", price:65, image:"stapler 2.png", description:"A little blue essential for your workspace." },
+  { id:"5-0", name:"Colour Marker Set", category:"Pens", price:90, image:"pens 2.png", description:"Bring a little colour to your everyday lists." },
+  { id:"5-1", name:"Pastel Pen Set", category:"Pens", price:75, image:"pens 1.png", description:"Pastel pens for notes and daydreams." },
+  { id:"6-0", name:"Pink Striped Notebook", category:"Notebooks", price:120, image:"book 1.png", description:"A lovely place for your thoughts and plans." },
+  { id:"6-1", name:"Blue Striped Notebook", category:"Notebooks", price:120, image:"book 2.png", description:"A fresh notebook for your next big idea." },
+  { id:"6-2", name:"Minimal Notebook", category:"Notebooks", price:120, image:"book 3.png", description:"A simple little notebook for everyday notes." }
+];
+allProducts = LOCAL_PRODUCTS;
+
+function readStorage(key, fallback) {
+  try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
+  catch (error) { return fallback; }
+}
+function saveStorage(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+function getCart() { const value = readStorage(CART_KEY, []); return Array.isArray(value) ? value : []; }
+function getFavourites() { const value = readStorage(FAVOURITES_KEY, []); return Array.isArray(value) ? value : []; }
+function isFavourite(id) { return getFavourites().some(item => String(typeof item === "object" && item ? item.id : item) === String(id)); }
+function escapeHTML(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c])); }
+function localImage(filename) { return "images/" + String(filename).split("/").map(encodeURIComponent).join("/"); }
+function formatPrice(value) { return `₹${Number(value || 0).toLocaleString("en-IN")}`; }
+
+function getVisibleProducts() {
+  const query = searchInput.value.trim().toLowerCase();
+  let products = [...allProducts];
+  if (activeCategory === "Favourites") products = products.filter(p => isFavourite(p.id));
+  else if (activeCategory !== "All") products = products.filter(p => p.category.toLowerCase() === activeCategory.toLowerCase());
+  if (query) products = products.filter(p => [p.name,p.category,p.description].join(" ").toLowerCase().includes(query));
+  switch (sortSelect.value) {
+    case "low": products.sort((a,b) => a.price-b.price); break;
+    case "high": products.sort((a,b) => b.price-a.price); break;
+    case "az": products.sort((a,b) => a.name.localeCompare(b.name)); break;
+  }
+  return products;
+}
+
+function renderProducts() {
+  const products = getVisibleProducts();
+  resultCount.textContent = `${products.length} little ${products.length === 1 ? "find" : "finds"}`;
+  if (!products.length) {
+    productGrid.innerHTML = `<div class="no-results"><h3>No little treasures found ♡</h3><p>Try another search or explore a different category.</p></div>`;
+    return;
+  }
+  productGrid.innerHTML = products.map(product => {
+    const favourite = isFavourite(product.id);
+    return `<article class="product-card">
+      <div class="product-image-wrap">
+        <img class="product-image" src="${localImage(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.style.opacity='.25';this.alt='Local image not found: ${escapeHTML(product.image)}';">
+        <span class="product-category-tag">${escapeHTML(product.category)}</span>
+        <button class="favourite-button ${favourite ? "is-favourite" : ""}" data-favourite="${product.id}" aria-label="${favourite ? "Remove from favourites" : "Add to favourites"}" aria-pressed="${favourite}">${favourite ? "♥" : "♡"}</button>
+        <button class="quick-add" data-add="${product.id}">+ Add to basket</button>
+      </div>
+      <div class="product-details"><h3 class="product-name">${escapeHTML(product.name)}</h3><p class="product-description">${escapeHTML(product.description)}</p><p class="product-price">${formatPrice(product.price)}</p></div>
+    </article>`;
+  }).join("");
+}
+
+function toggleFavourite(id) {
+  let favourites = getFavourites().map(item => typeof item === "object" && item ? String(item.id) : String(item));
+  if (favourites.includes(String(id))) {
+    favourites = favourites.filter(item => item !== String(id));
+    showToast("Removed from your favourites ♡");
+  } else {
+    favourites.push(String(id));
+    showToast("Saved to your little favourites ♥");
+  }
+  saveStorage(FAVOURITES_KEY, favourites);
+  renderProducts();
+}
+function addToCart(id) {
+  const product = allProducts.find(item => item.id === String(id));
+  if (!product) return;
+  const cart = getCart();
+  const existing = cart.find(item => String(item.id) === product.id);
+  if (existing) existing.quantity = (Number(existing.quantity) || 0) + 1;
+  else cart.push({id:product.id,name:product.name,price:product.price,image:localImage(product.image),quantity:1});
+  saveStorage(CART_KEY, cart); updateCartUI(); showToast(`${product.name} added to your basket ♡`);
+}
+function changeQuantity(id, change) {
+  const cart = getCart(); const item = cart.find(entry => String(entry.id) === String(id));
+  if (!item) return; item.quantity = (Number(item.quantity)||0)+change;
+  saveStorage(CART_KEY, cart.filter(entry => entry.quantity > 0)); updateCartUI();
+}
+function removeFromCart(id) { saveStorage(CART_KEY,getCart().filter(item => String(item.id)!==String(id))); updateCartUI(); showToast("Removed from your basket."); }
+function updateCartUI() {
+  const cart = getCart();
+  const itemCount = cart.reduce((sum,item)=>sum+(Number(item.quantity)||0),0);
+  document.getElementById("basketCount").textContent = itemCount;
+  const mobileCount = document.getElementById("mobileBasketCount");
+  if (mobileCount) mobileCount.textContent = itemCount;
+  document.getElementById("cartSubtotal").textContent = formatPrice(cart.reduce((sum,item)=>sum+(Number(item.price)||0)*(Number(item.quantity)||0),0));
+  const target = document.getElementById("cartItems");
+  if (!cart.length) { target.innerHTML = `<div class="empty-cart">Your basket is feeling a little empty... ♡</div>`; return; }
+  target.innerHTML = cart.map(item=>`<div class="cart-item"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}"><div class="cart-item-info"><h4>${escapeHTML(item.name)}</h4><p>${formatPrice(item.price)}</p><div class="quantity-controls"><button data-decrease="${escapeHTML(item.id)}" aria-label="Decrease quantity">−</button><span>${Number(item.quantity)||0}</span><button data-increase="${escapeHTML(item.id)}" aria-label="Increase quantity">+</button></div><button class="remove-item" data-remove="${escapeHTML(item.id)}">Remove</button></div></div>`).join("");
+}
+
+document.getElementById("categories").addEventListener("click",event=>{
+  const button=event.target.closest("[data-category]"); if(!button)return;
+  activeCategory=button.dataset.category;
+  document.querySelectorAll(".category-button").forEach(item=>item.classList.toggle("active",item===button));
+  renderProducts();
+});
+searchInput.addEventListener("input",renderProducts);
+sortSelect.addEventListener("change",renderProducts);
+productGrid.addEventListener("click",event=>{
+  const fav=event.target.closest("[data-favourite]"); const add=event.target.closest("[data-add]");
+  if(fav)toggleFavourite(fav.dataset.favourite); if(add)addToCart(add.dataset.add);
+});
+document.getElementById("cartItems").addEventListener("click",event=>{
+  const inc=event.target.closest("[data-increase]"); const dec=event.target.closest("[data-decrease]"); const rem=event.target.closest("[data-remove]");
+  if(inc)changeQuantity(inc.dataset.increase,1); if(dec)changeQuantity(dec.dataset.decrease,-1); if(rem)removeFromCart(rem.dataset.remove);
+});
+const cartDrawer=document.getElementById("cartDrawer"); const drawerOverlay=document.getElementById("drawerOverlay");
+function openCart(){cartDrawer.classList.add("open");drawerOverlay.classList.add("open");document.body.style.overflow="hidden";}
+function closeCart(){cartDrawer.classList.remove("open");drawerOverlay.classList.remove("open");document.body.style.overflow="";}
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("openCartMobile").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeCart);
+drawerOverlay.addEventListener("click",closeCart);
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCart();});
+function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400);}
+const menuButton = document.getElementById("menu");
+const mobileMenu = document.getElementById("mobileMenu");
+menuButton.addEventListener("click",()=>{
+  const isOpen = mobileMenu.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+mobileMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  mobileMenu.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+}));
+updateCartUI(); renderProducts();
+</script>
+</body>
+</html>
