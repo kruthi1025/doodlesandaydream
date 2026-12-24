@@ -18,29 +18,32 @@
 
 <body>
 
-  <div class="announcement">
-    ✿ A little stationery magic for your everyday ✿
-  </div>
+  <div class="utility">A LITTLE STATIONERY, A LOT OF HAPPY THINGS ✳ FREE SHIPPING ABOVE ₹999</div>
 
-  <nav class="navbar">
-    <a href="index.html" class="logo">
-      Doodle <span>&</span> Daydream
-    </a>
-
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="explore.html" class="active">Explore</a>
-      <a href="customize.html">Customize</a>
-      <a href="desk-planner.html">Desk Planner</a>
-    </div>
-
-    <div class="nav-actions">
-      <button class="basket-button" id="openCart">
-        ♡ Basket <span class="basket-count" id="basketCount">0</span>
+  <header class="site-header">
+    <div class="container navbar">
+      <button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+      <nav class="nav-left" aria-label="Main navigation">
+        <a href="index.html#our-story">Our Story</a>
+        <a href="explore.html" class="current" aria-current="page">Explore Products</a>
+      </nav>
+      <a class="logo" href="index.html">Doodle &amp; Daydream<span>little things, big daydreams</span></a>
+      <nav class="nav-right" aria-label="Shopping and tools">
+        <a href="customize.html">Build Your Kit</a>
+        <a href="desk-planner.html">Digital Desk Planner</a>
+        <button class="basket" id="openCart" data-open>My Basket <span class="count" id="basketCount">0</span></button>
+      </nav>
+      <button class="basket mobile-basket" id="openCartMobile" data-open aria-label="My basket">♡ <span class="count" id="mobileBasketCount">0</span></button>
     </div>
-  </nav>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="index.html#our-story">Our Story</a>
+      <a href="explore.html" aria-current="page">Explore Products</a>
+      <a href="customize.html">Build Your Kit</a>
+      <a href="desk-planner.html">Digital Desk Planner</a>
+    </nav>
+  </header>
 
   <header class="hero">
     <span class="hero-doodle doodle-one">✿</span>
@@ -296,7 +299,10 @@ function changeQuantity(id, change) {
 function removeFromCart(id) { saveStorage(CART_KEY,getCart().filter(item => String(item.id)!==String(id))); updateCartUI(); showToast("Removed from your basket."); }
 function updateCartUI() {
   const cart = getCart();
-  document.getElementById("basketCount").textContent = cart.reduce((sum,item)=>sum+(Number(item.quantity)||0),0);
+  const itemCount = cart.reduce((sum,item)=>sum+(Number(item.quantity)||0),0);
+  document.getElementById("basketCount").textContent = itemCount;
+  const mobileCount = document.getElementById("mobileBasketCount");
+  if (mobileCount) mobileCount.textContent = itemCount;
   document.getElementById("cartSubtotal").textContent = formatPrice(cart.reduce((sum,item)=>sum+(Number(item.price)||0)*(Number(item.quantity)||0),0));
   const target = document.getElementById("cartItems");
   if (!cart.length) { target.innerHTML = `<div class="empty-cart">Your basket is feeling a little empty... ♡</div>`; return; }
@@ -323,11 +329,21 @@ const cartDrawer=document.getElementById("cartDrawer"); const drawerOverlay=docu
 function openCart(){cartDrawer.classList.add("open");drawerOverlay.classList.add("open");document.body.style.overflow="hidden";}
 function closeCart(){cartDrawer.classList.remove("open");drawerOverlay.classList.remove("open");document.body.style.overflow="";}
 document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("openCartMobile").addEventListener("click",openCart);
 document.getElementById("closeCart").addEventListener("click",closeCart);
 drawerOverlay.addEventListener("click",closeCart);
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCart();});
 function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400);}
-document.getElementById("menuButton").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
+const menuButton = document.getElementById("menu");
+const mobileMenu = document.getElementById("mobileMenu");
+menuButton.addEventListener("click",()=>{
+  const isOpen = mobileMenu.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+mobileMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  mobileMenu.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+}));
 updateCartUI(); renderProducts();
 </script>
 </body>

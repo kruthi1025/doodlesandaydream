@@ -8,34 +8,38 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=DM+Sans:wght@400;500;600;700&family=Purple+Purse&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Purple+Purse&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="customize.css">
 
-<style>
-:root{--cream:#FFFAF0;--butter:#FFF0BD;--lavender:#AAA2CF;--blue:#B9CCE0;--pink:#EACBD4;--ink:#514B55;--muted:#948B91;--green:#829B7C;--white:#fff;--line:rgba(81,75,85,.17);--shadow:0 8px 25px rgba(81,75,85,.08);--display:"Purple Purse",serif;--pixel:"Bitcount Single",monospace;--body:"DM Sans",sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--cream);color:var(--ink);font-family:var(--body);overflow-x:hidden}button,input,select{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-.announcement{background:var(--butter);text-align:center;padding:9px 15px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
-.navbar{min-height:82px;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(255,250,240,.96);backdrop-filter:blur(12px)}
-.logo{font-family:var(--display);font-size:29px;line-height:1;white-space:nowrap}.logo span{color:var(--green)}.nav-links{display:flex;align-items:center;gap:34px;font-size:12px;font-weight:700}.nav-links a{position:relative;padding:8px 0}.nav-links a:after{content:"";position:absolute;bottom:2px;left:0;width:0;height:1px;background:var(--ink);transition:width .25s}.nav-links a:hover:after,.nav-links a.active:after{width:100%}.nav-actions{display:flex;align-items:center;gap:13px}.basket-button{border:1px solid var(--ink);border-radius:30px;padding:10px 17px;background:transparent;font-size:11px;font-weight:700}.basket-button:hover{background:var(--ink);color:var(--cream)}.basket-count{display:inline-grid;place-items:center;background:var(--pink);width:19px;height:19px;border-radius:50%;margin-left:5px;font-size:10px}.menu-button{display:none;border:0;background:transparent;font-size:23px}
-.hero{padding:58px 8% 48px;position:relative;overflow:hidden;text-align:center;background:var(--butter)}.hero-label{font-family:var(--pixel);font-size:11px;letter-spacing:2px;margin-bottom:15px;display:block}.hero h1{font-family:var(--display);font-size:clamp(44px,6vw,76px);line-height:.98;font-weight:400;margin-bottom:14px}.hero h1 span{color:var(--green);font-style:italic}.hero p{font-size:13px;max-width:470px;margin:auto;line-height:1.8;color:#766E75}.hero-doodle{position:absolute;font-size:35px;opacity:.7;pointer-events:none}.doodle-one{left:12%;top:32%;transform:rotate(-15deg)}.doodle-two{right:13%;bottom:23%;transform:rotate(15deg)}.hero-sticker{position:absolute;right:9%;top:18%;width:70px;height:70px;background:var(--pink);border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:14px;line-height:1.1;transform:rotate(12deg);box-shadow:3px 4px 0 rgba(81,75,85,.12)}
-main{max-width:1440px;margin:auto;padding:55px 6% 90px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(28px,4vw,62px);align-items:start}.left-panel,.right-panel{min-width:0}.left-panel{position:sticky;top:112px}.hero-title{font-family:var(--display);font-size:clamp(38px,4.5vw,62px);font-weight:400;line-height:1.02;margin-bottom:8px}.handwritten,.right-subtitle{font-family:var(--display);font-size:23px;color:var(--green);margin-bottom:25px}.basket-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(205px,.9fr);align-items:center;gap:18px;width:100%}.basket-stage{position:relative;width:100%;height:clamp(300px,35vw,470px);display:flex;justify-content:center;align-items:center;background:transparent;overflow:visible}.basket-base{position:absolute;z-index:1;width:100%;height:100%;object-fit:contain;pointer-events:none}.basket-products{position:absolute;z-index:2;inset:13% 10% 12%;overflow:hidden;pointer-events:auto}.basket-product{position:absolute;object-fit:contain;transform-origin:center;filter:drop-shadow(2px 4px 4px #00000035);animation:dropIn .45s cubic-bezier(.2,.8,.3,1);pointer-events:auto;cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none}.basket-product:active{cursor:grabbing}@keyframes dropIn{0%{opacity:0;margin-top:-35px;scale:.75}65%{opacity:1;margin-top:4px;scale:1.04}100%{opacity:1;margin-top:0;scale:1}}
-.receipt{width:100%;max-width:340px;background:#fff;padding:24px 20px;color:#625963;box-shadow:4px 7px 0 #e8dfd5,0 12px 30px #514b5510;position:relative;align-self:center;border:1px solid #eee8df;transform:rotate(1.2deg)}.receipt:before{content:"";position:absolute;top:-9px;left:12px;right:12px;height:17px;background:repeating-linear-gradient(135deg,transparent 0 7px,var(--pink) 7px 11px,transparent 11px 16px);opacity:.8}.receipt-header{text-align:center;padding:6px 25px 14px;position:relative;border-bottom:1px dashed #d7cbd0}.receipt-logo{font-family:var(--display);color:var(--green);font-size:24px;margin-bottom:5px}.receipt-header p{font-size:8px;letter-spacing:1.5px;color:var(--muted)}.receipt-subheading{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1px;margin:15px 0 11px;color:#9a8992}.receipt-items{display:flex;flex-direction:column;gap:11px;max-height:180px;overflow-y:auto;padding-right:3px}.receipt-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}.receipt-row button{border:0;background:none;color:#b38c9b;font:inherit;font-size:9px;text-decoration:underline;cursor:pointer;margin-left:5px}.receipt-empty{text-align:center;padding:18px 0;font-size:12px;color:#b0a5aa;font-style:italic}.receipt-divider{border:0;border-top:1px dashed #d7cbd0;margin:15px 0}.receipt-total-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:9px}.grand-total{font-size:16px;font-weight:700;color:var(--ink);padding-top:4px}.receipt-footer{text-align:center;font-family:var(--display);font-size:17px;color:var(--green);margin-top:17px}.checkout-trigger{display:block;width:100%;margin:18px auto 0;padding:13px 18px;border:1px solid var(--ink);border-radius:30px;background:var(--ink);color:var(--cream);text-align:center;font:700 11px var(--body);transition:.2s}.checkout-trigger:hover{background:var(--green);border-color:var(--green)}
-.download-icon-button{position:absolute;z-index:10;width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 7px #514b5518;transition:.2s}.download-icon-button:hover{background:var(--pink);transform:translateY(-2px)}.download-icon-button svg{width:14px;height:14px}.basket-download{top:12px;right:12px}.receipt-download{top:4px;right:0}.download-icon-button:disabled{opacity:.5;cursor:wait;transform:none}
-.right-title{font-family:var(--display);font-size:clamp(32px,3vw,42px);font-weight:400;margin-bottom:2px}.right-subtitle{font-size:21px;margin-bottom:22px}#catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.category-section{min-width:0;background:transparent;border:0;border-top:1px solid var(--line);padding:16px 5px 12px;position:relative}.category-title{font-family:var(--pixel);font-size:12px;letter-spacing:.5px;margin:1px 0 14px;color:var(--muted);text-align:left}.product-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;margin-bottom:18px}.product-image{width:100%;height:145px;object-fit:contain;cursor:pointer;transition:transform .25s;background:#F0E9DC;border-radius:5px;padding:10px}.product-image:hover{transform:scale(1.035)}.product-name{font-family:var(--display);font-size:18px;font-weight:400;margin-top:9px;line-height:1.3}.product-price{font-size:11px;color:var(--muted);margin-top:3px}.product-action{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:25px;padding:8px 14px;font-size:10px;font-weight:700;cursor:pointer;margin-top:10px;transition:.2s}.product-action:hover{background:var(--ink);color:var(--cream)}.product-action.added{background:var(--green);border-color:var(--green);color:#fff}.empty-favourites{grid-column:1/-1;text-align:center;background:var(--butter);border-radius:8px;padding:42px 20px;color:var(--muted);line-height:1.8;font-size:12px}.empty-favourites a{display:inline-block;color:var(--ink);font-weight:700;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:1050px){main{grid-template-columns:1fr;gap:42px;padding-top:38px}.left-panel{position:relative;top:auto;max-width:850px;width:100%;margin:auto}.basket-layout{grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr)}.right-panel{max-width:850px;width:100%;margin:auto}}
-@media(max-width:700px){.navbar{min-height:70px;padding:13px 18px;flex-wrap:wrap}.logo{font-size:24px}.nav-links{width:100%;justify-content:space-between;gap:10px;order:3;font-size:10px}.nav-actions{margin-left:auto}.menu-button{display:block}.hero{padding:48px 7% 40px}.hero-sticker{width:55px;height:55px;font-size:11px;right:5%;top:8%}.hero-doodle{font-size:25px}main{padding:35px 18px 60px}.basket-layout{grid-template-columns:1fr;gap:18px}.basket-stage{height:320px;max-width:430px;margin:auto}.receipt{max-width:430px;margin:auto;transform:rotate(.5deg)}.right-title,.right-subtitle{text-align:center}#catalog{gap:18px 12px}.product-image{height:120px}}
-@media(max-width:390px){#catalog{grid-template-columns:1fr}.category-section{max-width:330px;width:100%;margin:auto}.product-image{height:155px}}
-</style>
+
 </head>
 
 <body>
-<div class="announcement">✿ A little stationery magic for your everyday ✿</div>
-<nav class="navbar">
-  <a href="index.html" class="logo">Doodle <span>&</span> Daydream</a>
-  <div class="nav-links" id="navLinks">
-    <a href="index.html">Home</a><a href="explore.html">Explore</a><a href="customize.html" class="active">Customize</a><a href="desk-planner.html">Desk Planner</a>
+<div class="utility">A LITTLE STATIONERY, A LOT OF HAPPY THINGS ✳ FREE SHIPPING ABOVE ₹999</div>
+<header class="site-header">
+  <div class="container navbar">
+    <button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-left" aria-label="Main navigation">
+      <a href="index.html#our-story">Our Story</a>
+      <a href="explore.html">Explore Products</a>
+    </nav>
+    <a class="logo" href="index.html">Doodle &amp; Daydream<span>little things, big daydreams</span></a>
+    <nav class="nav-right" aria-label="Shopping navigation">
+      <a href="customize.html" aria-current="page">Build Your Kit</a>
+      <a href="desk-planner.html">Digital Desk Planner</a>
+      <a class="basket" href="checkout.html">My Basket <span class="count" id="basketCount">0</span></a>
+    </nav>
+    <a class="basket mobile-basket" href="checkout.html" aria-label="My basket">♡ <span class="count" id="mobileBasketCount">0</span></a>
   </div>
-  <div class="nav-actions"><a class="basket-button" href="checkout.html">♡ Basket</a><button class="menu-button" id="menuButton" aria-label="Open menu">☰</button></div>
-</nav>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="index.html#our-story">Our Story</a>
+    <a href="explore.html">Explore Products</a>
+    <a href="customize.html" aria-current="page">Build Your Kit</a>
+    <a href="desk-planner.html">Digital Desk Planner</a>
+  </nav>
+</header>
 <header class="hero">
   <span class="hero-doodle doodle-one">✿</span><span class="hero-doodle doodle-two">♡</span><div class="hero-sticker">made for<br>daydreams</div>
   <span class="hero-label">A LITTLE KIT, ALL YOURS</span>
@@ -581,9 +585,18 @@ async function downloadAsImage(elementId, filename) {
 
 /* INITIALISE */
 
-document.getElementById("menuButton")?.addEventListener("click", () => document.getElementById("navLinks")?.classList.toggle("open"));
+document.getElementById("menu")?.addEventListener("click", function(){
+  const menu=document.getElementById("mobileMenu");
+  const open=menu.classList.toggle("open");
+  this.setAttribute("aria-expanded", String(open));
+});
 renderCatalog();
 updateBasket();
+try {
+  const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+  const count = Array.isArray(saved) ? saved.reduce((n, item) => n + (Number(item.quantity) || 1), 0) : 0;
+  ["basketCount","mobileBasketCount"].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=count; });
+} catch(e) {}
 </script>
 
 </body>
